@@ -1,0 +1,255 @@
+[gd_scene load_steps=10 format=3 uid="uid://djqvhcxk3ucus"]
+
+[ext_resource type="StyleBox" uid="uid://hq0gikoy86g6" path="res://themes/PanelContainer/blue-background.tres" id="1_gy1bl"]
+[ext_resource type="Script" uid="uid://dxxsuowb2j075" path="res://demo_3d/UI/inventory.gd" id="1_p467e"]
+[ext_resource type="StyleBox" uid="uid://dkok7s05rme3b" path="res://themes/PanelContainer/dark-green.tres" id="2_p467e"]
+[ext_resource type="PackedScene" uid="uid://cq22osvcqeqy5" path="res://demo_3d/UI/ItemPanel/ItemPanel.tscn" id="2_t0l6o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0l6o"]
+bg_color = Color(0.12225222, 0.12225225, 0.12225217, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfqis"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.6583396, 0.65834004, 0.6583398, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fayjr"]
+bg_color = Color(0.09818367, 6.6420434e-06, 0.44800353, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c52q1"]
+bg_color = Color(0.099985994, 0.099985994, 0.099985994, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.2885179, 0.288518, 0.28851798, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58rjd"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.50534403, 0.5053441, 0.50534403, 1)
+
+[node name="Inventory" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_p467e")
+item_panel_scene = ExtResource("2_t0l6o")
+
+[node name="_" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="MainInformation" type="HBoxContainer" parent="_"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="PlayerIcon" type="PanelContainer" parent="_/MainInformation"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t0l6o")
+
+[node name="_" type="VBoxContainer" parent="_/MainInformation/PlayerIcon"]
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="_/MainInformation/PlayerIcon/_"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Guará"
+horizontal_alignment = 1
+
+[node name="PlayerIconTexture" type="TextureRect" parent="_/MainInformation/PlayerIcon/_"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 2
+stretch_mode = 5
+
+[node name="PlayerStatsAndOptions" type="VBoxContainer" parent="_/MainInformation"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionButtons" type="HBoxContainer" parent="_/MainInformation/PlayerStatsAndOptions"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="File" type="Button" parent="_/MainInformation/PlayerStatsAndOptions/OptionButtons"]
+layout_mode = 2
+text = "File"
+
+[node name="Map" type="Button" parent="_/MainInformation/PlayerStatsAndOptions/OptionButtons"]
+layout_mode = 2
+text = "Map"
+
+[node name="Item" type="Button" parent="_/MainInformation/PlayerStatsAndOptions/OptionButtons"]
+layout_mode = 2
+text = "Item"
+
+[node name="Exit" type="Button" parent="_/MainInformation/PlayerStatsAndOptions/OptionButtons"]
+layout_mode = 2
+text = "Exit"
+
+[node name="ConditionAndItems" type="HBoxContainer" parent="_/MainInformation/PlayerStatsAndOptions"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Condition" type="PanelContainer" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_mfqis")
+
+[node name="HeartbeatLines" type="ColorRect" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems/Condition"]
+unique_name_in_owner = true
+layout_mode = 2
+color = Color(0.13319641, 0.13319641, 0.13319638, 1)
+
+[node name="ConditionLabel" type="Label" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems/Condition"]
+unique_name_in_owner = true
+modulate = Color(0.2877299, 0.7849226, 0.3910327, 1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Fine"
+
+[node name="MainWeapon" type="PanelContainer" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_fayjr")
+
+[node name="CenterContainer" type="CenterContainer" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems/MainWeapon"]
+layout_mode = 2
+
+[node name="WeaponTexture" type="TextureRect" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems/MainWeapon/CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 2
+stretch_mode = 5
+
+[node name="WeaponBulletsInChamber" type="Label" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems/MainWeapon/CenterContainer/WeaponTexture"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 1.0
+grow_vertical = 0
+text = "15"
+
+[node name="MainItem" type="PanelContainer" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_gy1bl")
+
+[node name="ItemTexture" type="TextureRect" parent="_/MainInformation/PlayerStatsAndOptions/ConditionAndItems/MainItem"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Inventory" type="HBoxContainer" parent="_"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="_" type="HBoxContainer" parent="_/Inventory"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="_" type="PanelContainer" parent="_/Inventory/_"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="_" type="VBoxContainer" parent="_/Inventory/_/_"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="_" type="PanelContainer" parent="_/Inventory/_/_/_"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("2_p467e")
+
+[node name="_" type="CenterContainer" parent="_/Inventory/_/_/_/_"]
+layout_mode = 2
+
+[node name="SelectedItemTexture" type="TextureRect" parent="_/Inventory/_/_/_/_/_"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="-" type="PanelContainer" parent="_/Inventory/_/_/_"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c52q1")
+
+[node name="ItemDescription" type="Label" parent="_/Inventory/_/_/_/-"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="SelectedItemOptions" type="PanelContainer" parent="_/Inventory/_/_"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_58rjd")
+
+[node name="_" type="VBoxContainer" parent="_/Inventory/_/_/SelectedItemOptions"]
+layout_mode = 2
+
+[node name="Command" type="Label" parent="_/Inventory/_/_/SelectedItemOptions/_"]
+layout_mode = 2
+text = "Command"
+
+[node name="EquipUnequip" type="Button" parent="_/Inventory/_/_/SelectedItemOptions/_"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "EQUIP"
+
+[node name="Use" type="Button" parent="_/Inventory/_/_/SelectedItemOptions/_"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "USE"
+
+[node name="Check" type="Button" parent="_/Inventory/_/_/SelectedItemOptions/_"]
+layout_mode = 2
+text = "CHECK"
+
+[node name="Combn" type="Button" parent="_/Inventory/_/_/SelectedItemOptions/_"]
+layout_mode = 2
+text = "COMBN"
+
+[node name="-" type="PanelContainer" parent="_/Inventory/_"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_gy1bl")
+
+[node name="InventoryItems" type="GridContainer" parent="_/Inventory/_/-"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[connection signal="visibility_changed" from="." to="." method="visibility_changed"]
+[connection signal="pressed" from="_/MainInformation/PlayerStatsAndOptions/OptionButtons/File" to="." method="_on_file_pressed"]
+[connection signal="pressed" from="_/MainInformation/PlayerStatsAndOptions/OptionButtons/Map" to="." method="_on_map_pressed"]
+[connection signal="pressed" from="_/MainInformation/PlayerStatsAndOptions/OptionButtons/Item" to="." method="_on_item_pressed"]
+[connection signal="pressed" from="_/MainInformation/PlayerStatsAndOptions/OptionButtons/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="_/Inventory/_/_/SelectedItemOptions/_/EquipUnequip" to="." method="_on_equip_unequip_pressed"]
+[connection signal="pressed" from="_/Inventory/_/_/SelectedItemOptions/_/Use" to="." method="_on_use_pressed"]
+[connection signal="pressed" from="_/Inventory/_/_/SelectedItemOptions/_/Check" to="." method="_on_check_pressed"]
+[connection signal="pressed" from="_/Inventory/_/_/SelectedItemOptions/_/Combn" to="." method="_on_combn_pressed"]

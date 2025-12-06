@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3 uid="uid://dmb1xpr42ca1d"]
+
+[ext_resource type="PackedScene" uid="uid://dapayqwmkk37p" path="res://demo_3d/Player/Player.tscn" id="1_86peh"]
+[ext_resource type="PackedScene" uid="uid://cw1vvl5i5bg7a" path="res://demo_3d/NPC/AllySoldier.tscn" id="2_gx4sb"]
+[ext_resource type="PackedScene" uid="uid://b8oc54wm6wi83" path="res://demo_3d/Scene/HUD/hud.tscn" id="3_lffty"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ilnu"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_0ilnu"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_86peh"]
+
+[sub_resource type="Sky" id="Sky_gx4sb"]
+sky_material = SubResource("ProceduralSkyMaterial_86peh")
+
+[sub_resource type="Environment" id="Environment_lffty"]
+background_mode = 2
+sky = SubResource("Sky_gx4sb")
+
+[node name="Scene" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(54.5483, 0, 0, 0, 1, 0, 0, 0, 54.5109, 0, 0, 0)
+mesh = SubResource("BoxMesh_0ilnu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_0ilnu")
+
+[node name="Player" parent="." instance=ExtResource("1_86peh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.605364, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lffty")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.0153, 0)
+omni_range = 112.043
+
+[node name="AllySoldier" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_gx4sb")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.490276, 2.63223)
+target = NodePath("../Player")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_lffty")]
+player = NodePath("../Player")

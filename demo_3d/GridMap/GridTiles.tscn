@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b077kqy2jtwe2"]
+
+[ext_resource type="MeshLibrary" uid="uid://ti8do8kgphto" path="res://demo_3d/GridMap/Tiles3D.tres" id="1_5md83"]
+
+[node name="GridTiles" type="GridMap"]
+mesh_library = ExtResource("1_5md83")
+cell_size = Vector3(5, 5, 5)
+cell_scale = 5.0

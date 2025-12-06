@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Inventory" load_steps=4 format=3 uid="uid://x4777m5ny6fx"]
+
+[ext_resource type="Script" uid="uid://cu8ucehv432uc" path="res://demo_3d/Resources/Item.gd" id="1_mblx5"]
+[ext_resource type="Resource" uid="uid://cgi3ytx2t3y1p" path="res://demo_3d/Resources/Items/P250.tres" id="2_cy5yv"]
+[ext_resource type="Script" uid="uid://ba3x3jkvx8oda" path="res://demo_3d/Resources/Inventory.gd" id="2_oujem"]
+
+[resource]
+script = ExtResource("2_oujem")
+equipped_weapon = ExtResource("2_cy5yv")
+items = Array[ExtResource("1_mblx5")]([ExtResource("2_cy5yv")])
+metadata/_custom_type_script = "uid://ba3x3jkvx8oda"

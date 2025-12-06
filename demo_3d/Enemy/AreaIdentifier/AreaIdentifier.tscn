@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxafb0yxd4nor"]
+
+[ext_resource type="Script" uid="uid://nwtlq3vp1ub" path="res://demo_3d/Enemy/AreaIdentifier/area_identifier.gd" id="1_hyhd7"]
+
+[node name="AreaIdentifier" type="Node"]
+script = ExtResource("1_hyhd7")

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c7sphnx6snetp"
+path="res://.godot/imported/start_follow.dialogue-3d0833035a06138cfd19c9018e560ab1.tres"
+
+[deps]
+
+source_file="res://dialogues/start_follow.dialogue"
+dest_files=["res://.godot/imported/start_follow.dialogue-3d0833035a06138cfd19c9018e560ab1.tres"]
+
+[params]
+
+defaults=true

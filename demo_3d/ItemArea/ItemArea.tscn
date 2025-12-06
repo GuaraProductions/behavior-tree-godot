@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddn8r21dgkjg"]
+
+[ext_resource type="Script" uid="uid://c4v2rxk6xj24b" path="res://demo_3d/ItemArea/ItemArea.gd" id="1_opom5"]
+
+[node name="ItemArea" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_opom5")

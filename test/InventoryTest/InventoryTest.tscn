@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6l81yoira2yt"]
+
+[ext_resource type="PackedScene" uid="uid://djqvhcxk3ucus" path="res://demo_3d/UI/Inventory.tscn" id="1_1um0h"]
+[ext_resource type="Script" uid="uid://u6s8rw5f8oom" path="res://test/InventoryTest/InventoryTest.gd" id="1_da1x3"]
+
+[node name="InventoryTest" type="Node"]
+script = ExtResource("1_da1x3")
+
+[node name="Inventory" parent="." instance=ExtResource("1_1um0h")]

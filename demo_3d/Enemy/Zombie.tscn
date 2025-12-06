@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://bvop0rq3j4nvh"]
+
+[ext_resource type="Script" uid="uid://fwudkk4px0k" path="res://demo_3d/Enemy/Zombie.gd" id="1_qcp80"]
+[ext_resource type="BehaviorTree" uid="uid://4aixfjbmvm44" path="res://demo_3d/Enemy/ZombieBtree.tres" id="3_aug6n"]
+[ext_resource type="PackedScene" uid="uid://bcj0ojcieyi8s" path="res://assets/Zombie/Zombie.glb" id="3_bw0dn"]
+[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/DamageArea/DamageArea.tscn" id="4_quq30"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbe05"]
+resource_local_to_scene = true
+radius = 0.515915
+height = 3.1065
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_aug6n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bw0dn"]
+size = Vector3(8.11951, 1.08562, 8.327)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lowh4"]
+size = Vector3(2.6197815, 3.3649445, 2.1295166)
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 7
+script = ExtResource("1_qcp80")
+health_points = 15.0
+
+[node name="Root Scene" parent="." instance=ExtResource("3_bw0dn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.122, 0, -0.003)
+
+[node name="Skeleton3D" parent="Root Scene/RootNode/Zombie" index="0"]
+bones/0/position = Vector3(0.0001275164, 0.017558997, -0.0002203256)
+bones/0/rotation = Quaternion(0.100947306, -0.16479316, -0.018527463, 0.98097384)
+bones/1/rotation = Quaternion(-0.020256815, -0.004734496, 0.020339608, 0.9995767)
+bones/2/rotation = Quaternion(0.0650031, -0.012024817, 0.011242812, 0.9977493)
+bones/3/rotation = Quaternion(0.065106265, -0.011060643, 0.011643458, 0.9977491)
+bones/4/rotation = Quaternion(0.069650784, 0.027247652, -0.023359794, 0.99692565)
+bones/5/rotation = Quaternion(-0.19597276, 0.11483293, -0.054155875, 0.9723555)
+bones/8/rotation = Quaternion(-0.56490266, -0.39541882, 0.64212555, -0.33496842)
+bones/9/rotation = Quaternion(0.3237468, 0.07502586, 0.15893655, 0.92967653)
+bones/10/rotation = Quaternion(0.052382436, 6.7640096e-05, 0.6685987, 0.7417762)
+bones/11/rotation = Quaternion(-0.22361532, 0.15393528, 0.06000131, 0.9605728)
+bones/12/rotation = Quaternion(0.18273258, 0.26314598, 0.21837895, 0.9217775)
+bones/13/rotation = Quaternion(0.04674073, -0.17752142, 0.0008715476, 0.983006)
+bones/14/rotation = Quaternion(-0.08031721, -0.26531902, -0.33158854, 0.90177834)
+bones/17/rotation = Quaternion(0.11571464, -0.07385571, 0.06554207, 0.98836213)
+bones/18/rotation = Quaternion(0.17167448, -0.043337837, -0.049405046, 0.98295933)
+bones/19/rotation = Quaternion(0.32853276, 0.010502757, -0.1042862, 0.9386588)
+bones/22/rotation = Quaternion(0.624668, -0.36782154, 0.58435816, 0.3647229)
+bones/23/rotation = Quaternion(0.38389966, 0.00049564615, -0.17307988, 0.90700835)
+bones/24/rotation = Quaternion(0.049432896, -5.197426e-05, -0.6945463, 0.7177478)
+bones/25/rotation = Quaternion(0.032037802, -0.22444758, -0.06018173, 0.9720983)
+bones/26/rotation = Quaternion(-0.026332602, -0.2304425, -0.43048024, 0.87228996)
+bones/27/rotation = Quaternion(0.023507893, 0.23066354, 0.3928342, 0.8899006)
+bones/28/rotation = Quaternion(0.057933494, 0.2708778, -0.21456479, 0.93660605)
+bones/31/rotation = Quaternion(-0.18452877, -0.007180976, 0.021226088, 0.9825717)
+bones/32/rotation = Quaternion(0.3747218, 0.0038225222, 0.07240647, 0.92429775)
+bones/33/rotation = Quaternion(0.07055234, 0.007068265, 0.014220351, 0.9973817)
+bones/36/rotation = Quaternion(0.1423271, 0.3743324, 0.90057683, -0.16905522)
+bones/37/rotation = Quaternion(-0.40216845, -0.06004579, 0.037758466, 0.912814)
+bones/38/rotation = Quaternion(0.61881554, -0.06056253, -0.1371119, 0.7711031)
+bones/39/rotation = Quaternion(0.20057149, 0.00085349503, 0.0016295072, 0.9796773)
+bones/42/rotation = Quaternion(-0.13269092, 0.31429225, 0.9348407, 0.09841932)
+bones/43/rotation = Quaternion(-0.40300587, 0.06847843, -0.039134093, 0.91179246)
+bones/44/rotation = Quaternion(0.6534156, 0.05652659, 0.1303466, 0.74354726)
+bones/45/rotation = Quaternion(0.195607, -0.00033503992, -0.0016820092, 0.9806809)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55563, 0.362619)
+shape = SubResource("CapsuleShape3D_cbe05")
+
+[node name="BTPlayer" type="BTPlayer" parent="."]
+behavior_tree = ExtResource("3_aug6n")
+blackboard_plan = SubResource("BlackboardPlan_aug6n")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.900299, 0.773676)
+debug_shape_custom_color = Color(1, 0.300051, 0.236805, 1)
+debug_shape_thickness = 5
+
+[node name="ZombieRange" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.53932, 0.760444)
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZombieRange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.152889, -0.407533, 4.17925)
+shape = SubResource("BoxShape3D_bw0dn")
+
+[node name="Marker3D" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08123249, 3.011557, 0.30659664)
+
+[node name="DamageArea" parent="." instance=ExtResource("4_quq30")]
+
+[node name="Collision" parent="DamageArea" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2021637, 1.6613846, 0.21722412)
+shape = SubResource("BoxShape3D_lowh4")
+
+[connection signal="body_entered" from="ZombieRange" to="." method="_on_zombie_range_body_entered"]
+[connection signal="body_exited" from="ZombieRange" to="." method="_on_zombie_range_body_exited"]
+[connection signal="damage_taken" from="DamageArea" to="." method="_on_damage_area_damage_taken"]
+
+[editable path="Root Scene"]
+[editable path="DamageArea"]

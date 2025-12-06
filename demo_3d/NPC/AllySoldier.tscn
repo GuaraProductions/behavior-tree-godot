@@ -1,0 +1,389 @@
+[gd_scene load_steps=69 format=3 uid="uid://cw1vvl5i5bg7a"]
+
+[ext_resource type="PackedScene" uid="uid://yv28uqaurc2w" path="res://assets/SWAT.glb" id="1_cbe05"]
+[ext_resource type="Script" uid="uid://bf7kiscw47w24" path="res://demo_3d/NPC/AllySoldier.gd" id="1_mbiha"]
+[ext_resource type="PackedScene" uid="uid://cewq5vqxiearu" path="res://demo_3d/NPC/ShootRaycast.tscn" id="2_2sdw4"]
+[ext_resource type="Script" uid="uid://bq41yrwwquilq" path="res://demo/ai/tasks/SwitchState.gd" id="3_6h1dy"]
+[ext_resource type="Script" uid="uid://d2l5a5qryby8s" path="res://demo/ai/tasks/FaceTarget3D.gd" id="3_nc70v"]
+[ext_resource type="Script" uid="uid://b82ahbbj6o6t4" path="res://demo/ai/tasks/ZombieIsInRange.gd" id="3_vyxjm"]
+[ext_resource type="PackedScene" uid="uid://bp240qscu7h10" path="res://assets/Ultimate Guns Pack-glb/Pistol-J3i9KDQ3kt.glb" id="7_8fi6q"]
+[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="8_2sdw4"]
+[ext_resource type="Script" uid="uid://b7cblhgqo26k6" path="res://demo/ai/tasks/UpdateFacing.gd" id="9_0m4f7"]
+[ext_resource type="Script" uid="uid://bygx15i1xnvaj" path="res://demo/ai/tasks/UpdateFacingToPath.gd" id="9_6k54o"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbe05"]
+resource_local_to_scene = true
+radius = 0.717247
+height = 3.64841
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_mbiha"]
+var/current_state/name = &"current_state"
+var/current_state/type = 4
+var/current_state/value = "IDLE"
+var/current_state/hint = 0
+var/current_state/hint_string = ""
+var/target_tolerance/name = &"target_tolerance"
+var/target_tolerance/type = 3
+var/target_tolerance/value = 5.0
+var/target_tolerance/hint = 0
+var/target_tolerance/hint_string = ""
+var/distance_to_target/name = &"distance_to_target"
+var/distance_to_target/type = 3
+var/distance_to_target/value = 0.0
+var/distance_to_target/hint = 0
+var/distance_to_target/hint_string = ""
+var/IDLE_STATE/name = &"IDLE_STATE"
+var/IDLE_STATE/type = 21
+var/IDLE_STATE/value = &"IDLE"
+var/IDLE_STATE/hint = 0
+var/IDLE_STATE/hint_string = ""
+var/FOLLOW_STATE/name = &"FOLLOW_STATE"
+var/FOLLOW_STATE/type = 21
+var/FOLLOW_STATE/value = &"FOLLOW"
+var/FOLLOW_STATE/hint = 0
+var/FOLLOW_STATE/hint_string = ""
+var/ATTACKING_STATE/name = &"ATTACKING_STATE"
+var/ATTACKING_STATE/type = 21
+var/ATTACKING_STATE/value = &"ATTACKING"
+var/ATTACKING_STATE/hint = 0
+var/ATTACKING_STATE/hint_string = ""
+var/previous_state/name = &"previous_state"
+var/previous_state/type = 4
+var/previous_state/value = ""
+var/previous_state/hint = 0
+var/previous_state/hint_string = ""
+var/CURRENT_SPEED/name = &"CURRENT_SPEED"
+var/CURRENT_SPEED/type = 3
+var/CURRENT_SPEED/value = 5.0
+var/CURRENT_SPEED/hint = 0
+var/CURRENT_SPEED/hint_string = ""
+
+[sub_resource type="BTCondition" id="BTCondition_2sdw4"]
+script = ExtResource("3_vyxjm")
+
+[sub_resource type="BBVariant" id="BBVariant_2sdw4"]
+resource_name = "$ATTACKING_STATE"
+value_source = 1
+variable = &"ATTACKING_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_0m4f7"]
+variable = &"current_state"
+check_type = 5
+value = SubResource("BBVariant_2sdw4")
+
+[sub_resource type="BBVariant" id="BBVariant_6k54o"]
+resource_name = "$current_state"
+value_source = 1
+variable = &"current_state"
+
+[sub_resource type="BTSetVar" id="BTSetVar_irsa4"]
+variable = &"previous_state"
+value = SubResource("BBVariant_6k54o")
+
+[sub_resource type="BTSequence" id="BTSequence_lojbr"]
+custom_name = "_"
+children = [SubResource("BTCheckVar_0m4f7"), SubResource("BTSetVar_irsa4")]
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_2sdw4"]
+custom_name = "CacheState"
+children = [SubResource("BTSequence_lojbr")]
+
+[sub_resource type="BBVariant" id="BBVariant_81e68"]
+resource_name = "$ATTACKING_STATE"
+value_source = 1
+variable = &"ATTACKING_STATE"
+
+[sub_resource type="BTSetVar" id="BTSetVar_dhsl1"]
+variable = &"current_state"
+value = SubResource("BBVariant_81e68")
+
+[sub_resource type="BTAction" id="BTAction_8fi6q"]
+script = ExtResource("3_nc70v")
+
+[sub_resource type="BBNode" id="BBNode_8fi6q"]
+resource_name = "model/AnimationPlayer"
+saved_value = NodePath("model/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_2sdw4"]
+animation_player = SubResource("BBNode_8fi6q")
+animation_name = &"CharacterArmature|Idle_Gun_Pointing"
+blend = 1.0
+
+[sub_resource type="BBVariant" id="BBVariant_0m4f7"]
+resource_name = "false"
+saved_value = false
+type = 1
+
+[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_6k54o"]
+property = &"is_reloading"
+value = SubResource("BBVariant_0m4f7")
+
+[sub_resource type="BBNode" id="BBNode_2sdw4"]
+resource_name = "."
+saved_value = NodePath(".")
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_0m4f7"]
+node = SubResource("BBNode_2sdw4")
+method = &"shoot"
+
+[sub_resource type="BTSequence" id="BTSequence_6k54o"]
+custom_name = "AttackZombie"
+children = [SubResource("BTCondition_2sdw4"), SubResource("BTAlwaysSucceed_2sdw4"), SubResource("BTSetVar_dhsl1"), SubResource("BTAction_8fi6q"), SubResource("BTPlayAnimation_2sdw4"), SubResource("BTCheckAgentProperty_6k54o"), SubResource("BTCallMethod_0m4f7")]
+
+[sub_resource type="BBVariant" id="BBVariant_h2dbo"]
+resource_name = "$ATTACKING_STATE"
+value_source = 1
+variable = &"ATTACKING_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_mdkye"]
+variable = &"current_state"
+value = SubResource("BBVariant_h2dbo")
+
+[sub_resource type="BTCondition" id="BTCondition_0m4f7"]
+script = ExtResource("3_vyxjm")
+
+[sub_resource type="BTInvert" id="BTInvert_6k54o"]
+children = [SubResource("BTCondition_0m4f7")]
+
+[sub_resource type="BBVariant" id="BBVariant_vye8x"]
+resource_name = "$previous_state"
+value_source = 1
+variable = &"previous_state"
+
+[sub_resource type="BTSetVar" id="BTSetVar_2y8xu"]
+variable = &"current_state"
+value = SubResource("BBVariant_vye8x")
+
+[sub_resource type="BTSequence" id="BTSequence_2m8u4"]
+custom_name = "ZombieIsOutOfRange"
+children = [SubResource("BTCheckVar_mdkye"), SubResource("BTInvert_6k54o"), SubResource("BTSetVar_2y8xu")]
+
+[sub_resource type="BTAlwaysFail" id="BTAlwaysFail_2sdw4"]
+children = [SubResource("BTSequence_2m8u4")]
+
+[sub_resource type="BTSelector" id="BTSelector_irsa4"]
+custom_name = "DealingWithZombies"
+children = [SubResource("BTSequence_6k54o"), SubResource("BTAlwaysFail_2sdw4")]
+
+[sub_resource type="BBVariant" id="BBVariant_mbiha"]
+resource_name = "true"
+saved_value = true
+type = 1
+
+[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_6h1dy"]
+property = &"received_interaction"
+value = SubResource("BBVariant_mbiha")
+
+[sub_resource type="BTAction" id="BTAction_ruxe5"]
+script = ExtResource("3_6h1dy")
+
+[sub_resource type="BTSequence" id="BTSequence_ruxe5"]
+custom_name = "Verify Interaction"
+children = [SubResource("BTCheckAgentProperty_6h1dy"), SubResource("BTAction_ruxe5")]
+
+[sub_resource type="BBVariant" id="BBVariant_ruxe5"]
+resource_name = "$FOLLOW_STATE"
+value_source = 1
+variable = &"FOLLOW_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_vyxjm"]
+variable = &"current_state"
+value = SubResource("BBVariant_ruxe5")
+
+[sub_resource type="BBNode" id="BBNode_0m4f7"]
+resource_name = "."
+saved_value = NodePath(".")
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_6k54o"]
+node = SubResource("BBNode_0m4f7")
+method = &"update_distance_to_target"
+
+[sub_resource type="BBVariant" id="BBVariant_vyxjm"]
+resource_name = "$target_tolerance"
+value_source = 1
+variable = &"target_tolerance"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_nc70v"]
+variable = &"distance_to_target"
+check_type = 3
+value = SubResource("BBVariant_vyxjm")
+
+[sub_resource type="BTAction" id="BTAction_0m4f7"]
+script = ExtResource("8_2sdw4")
+
+[sub_resource type="BBNode" id="BBNode_ruxe5"]
+resource_name = "model/AnimationPlayer"
+saved_value = NodePath("model/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_vyxjm"]
+animation_player = SubResource("BBNode_ruxe5")
+animation_name = &"CharacterArmature|Walk"
+blend = 1.0
+
+[sub_resource type="BTAction" id="BTAction_irsa4"]
+script = ExtResource("9_6k54o")
+
+[sub_resource type="BTSequence" id="BTSequence_2sdw4"]
+custom_name = "Walk"
+children = [SubResource("BTCheckVar_nc70v"), SubResource("BTAction_0m4f7"), SubResource("BTPlayAnimation_vyxjm"), SubResource("BTAction_irsa4")]
+
+[sub_resource type="BBNode" id="BBNode_nc70v"]
+resource_name = "model/AnimationPlayer"
+saved_value = NodePath("model/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_8fi6q"]
+animation_player = SubResource("BBNode_nc70v")
+animation_name = &"CharacterArmature|Idle"
+blend = 1.0
+
+[sub_resource type="BTAction" id="BTAction_6k54o"]
+script = ExtResource("9_0m4f7")
+
+[sub_resource type="BTSequence" id="BTSequence_0m4f7"]
+custom_name = "Stay"
+children = [SubResource("BTPlayAnimation_8fi6q"), SubResource("BTAction_6k54o")]
+
+[sub_resource type="BTSelector" id="BTSelector_6k54o"]
+children = [SubResource("BTSequence_2sdw4"), SubResource("BTSequence_0m4f7")]
+
+[sub_resource type="BTSequence" id="BTSequence_8fi6q"]
+custom_name = "FOLLOW"
+children = [SubResource("BTCheckVar_vyxjm"), SubResource("BTCallMethod_6k54o"), SubResource("BTSelector_6k54o")]
+
+[sub_resource type="BBVariant" id="BBVariant_6h1dy"]
+resource_name = "$IDLE_STATE"
+value_source = 1
+variable = &"IDLE_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_ruxe5"]
+variable = &"current_state"
+value = SubResource("BBVariant_6h1dy")
+
+[sub_resource type="BBNode" id="BBNode_mbiha"]
+resource_name = "model/AnimationPlayer"
+saved_value = NodePath("model/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_6h1dy"]
+animation_player = SubResource("BBNode_mbiha")
+animation_name = &"CharacterArmature|Idle"
+blend = 1.0
+
+[sub_resource type="BTSequence" id="BTSequence_nc70v"]
+custom_name = "IDLE"
+children = [SubResource("BTCheckVar_ruxe5"), SubResource("BTPlayAnimation_6h1dy")]
+
+[sub_resource type="BTSelector" id="BTSelector_0m4f7"]
+custom_name = "AllySoldierStates"
+children = [SubResource("BTSelector_irsa4"), SubResource("BTSequence_ruxe5"), SubResource("BTSequence_8fi6q"), SubResource("BTSequence_nc70v")]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_nc70v"]
+blackboard_plan = SubResource("BlackboardPlan_mbiha")
+root_task = SubResource("BTSelector_0m4f7")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_6h1dy"]
+var/target_tolerance/name = &"target_tolerance"
+var/target_tolerance/type = 3
+var/target_tolerance/value = 3.0
+var/target_tolerance/hint = 0
+var/target_tolerance/hint_string = ""
+var/previous_state/name = &"previous_state"
+var/previous_state/type = 4
+var/previous_state/value = "IDLE"
+var/previous_state/hint = 0
+var/previous_state/hint_string = ""
+var/CURRENT_SPEED/name = &"CURRENT_SPEED"
+var/CURRENT_SPEED/type = 3
+var/CURRENT_SPEED/value = 4.0
+var/CURRENT_SPEED/hint = 0
+var/CURRENT_SPEED/hint_string = ""
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ruxe5"]
+size = Vector3(14.3714, 1, 21.2505)
+
+[node name="AllySoldier" type="CharacterBody3D"]
+collision_layer = 59
+script = ExtResource("1_mbiha")
+shoot_raycast = ExtResource("2_2sdw4")
+
+[node name="Pistol" parent="." instance=ExtResource("7_8fi6q")]
+unique_name_in_owner = true
+transform = Transform3D(-0.0276225, -7.68341e-10, -0.298726, 0.0127281, 0.299728, -0.00117694, 0.298454, -0.0127824, -0.0275974, -0.304038, 2.7106, 1.26024)
+visible = false
+
+[node name="model" parent="." instance=ExtResource("1_cbe05")]
+
+[node name="Skeleton3D" parent="model/RootNode/CharacterArmature" index="0"]
+bones/1/position = Vector3(9.06439e-06, 0.0165791, -0.000912114)
+bones/5/rotation = Quaternion(0.00363648, 2.25668e-10, -2.13629e-09, 0.999993)
+bones/6/rotation = Quaternion(-0.00947105, 6.77982e-07, -8.58601e-10, 0.999955)
+bones/7/rotation = Quaternion(-0.0245109, -0.000275392, 0.000120303, 0.9997)
+bones/10/rotation = Quaternion(0.674998, -0.403884, -0.387776, -0.480506)
+bones/11/rotation = Quaternion(-0.121328, -0.0295654, -0.184313, 0.974902)
+bones/12/rotation = Quaternion(0.0112397, 0.0177445, 0.0104792, 0.999725)
+bones/14/rotation = Quaternion(-0.0408909, -0.0321456, 0.0670435, 0.996393)
+bones/15/rotation = Quaternion(-0.0790735, 0.0116557, 0.0250531, 0.996486)
+bones/16/rotation = Quaternion(-0.0298723, 0.00978077, 0.00496208, 0.999494)
+bones/19/rotation = Quaternion(-0.0899747, 0.0254326, -0.00615306, 0.9956)
+bones/20/rotation = Quaternion(-0.12041, 0.00623888, -0.0188473, 0.992526)
+bones/21/rotation = Quaternion(-0.0190456, 0.00917197, -0.011121, 0.999715)
+bones/24/rotation = Quaternion(-0.0819329, 0.160517, -0.0365543, 0.982947)
+bones/25/rotation = Quaternion(-0.118164, 0.0402264, -0.0414629, 0.991312)
+bones/26/rotation = Quaternion(-0.0751798, 0.0300851, -0.00748025, 0.996688)
+bones/34/rotation = Quaternion(0.0417278, -0.122015, 0.0851815, 0.987985)
+bones/35/rotation = Quaternion(-0.0885877, -0.0556028, 0.121992, 0.987005)
+bones/37/rotation = Quaternion(-0.477432, 0.846008, 0.0374908, 0.234357)
+bones/38/rotation = Quaternion(-0.777286, 0.177437, -0.069106, 0.599639)
+bones/39/rotation = Quaternion(-0.0181728, 0.0111481, 0.212776, 0.976869)
+bones/42/rotation = Quaternion(0.0914462, 0.0257588, -0.0526983, 0.994081)
+bones/43/rotation = Quaternion(-0.0887832, -0.0113618, -0.0247415, 0.995679)
+bones/44/rotation = Quaternion(-0.621542, -0.0179139, 0.102678, 0.776416)
+bones/46/rotation = Quaternion(0.0266053, 0.0196841, -0.0114354, 0.999387)
+bones/47/rotation = Quaternion(-0.0912545, -0.0281621, 0.0105307, 0.995374)
+bones/48/rotation = Quaternion(-0.578269, 0.100751, -0.0312627, 0.808997)
+bones/49/rotation = Quaternion(-0.64423, -0.00864352, -0.0990049, 0.758348)
+bones/51/rotation = Quaternion(0.0132246, 0.0520619, -0.095416, 0.993987)
+bones/53/rotation = Quaternion(-0.434437, -0.077144, 0.233583, 0.86646)
+bones/54/rotation = Quaternion(-0.558151, -0.0127081, 0.302042, 0.772708)
+bones/56/rotation = Quaternion(0.01941, 0.0737948, -0.202729, 0.976257)
+bones/57/rotation = Quaternion(-0.126589, -0.179584, 0.161972, 0.962024)
+bones/58/rotation = Quaternion(-0.250375, 0.0470092, 0.0880591, 0.962989)
+bones/59/rotation = Quaternion(-0.529398, 0.0520214, 0.036422, 0.845994)
+bones/61/rotation = Quaternion(-0.0987528, -0.54738, 0.343797, 0.756589)
+bones/62/rotation = Quaternion(-0.176504, 0.176174, -0.31691, 0.915083)
+bones/63/rotation = Quaternion(-0.0885877, 0.0556028, -0.121992, 0.987005)
+bones/65/rotation = Quaternion(-0.535617, 0.0211013, 0.835658, -0.119768)
+bones/66/rotation = Quaternion(0.186823, 0.68198, -0.186822, 0.681981)
+bones/68/rotation = Quaternion(0.55499, 0.125435, 0.804817, 0.168885)
+bones/69/rotation = Quaternion(0.167543, -0.686971, 0.167542, 0.686972)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88054, 0.123412)
+shape = SubResource("CapsuleShape3D_cbe05")
+debug_fill = false
+
+[node name="BTPlayer" type="BTPlayer" parent="."]
+behavior_tree = SubResource("BehaviorTree_nc70v")
+blackboard_plan = SubResource("BlackboardPlan_6h1dy")
+
+[node name="ZombieDetection" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZombieDetection"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.214307, 2.79781, 0.156006)
+shape = SubResource("BoxShape3D_ruxe5")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="RaycastAim" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04600191, 3.341625, 0.8613758)
+target_position = Vector3(0, 0, 1)
+debug_shape_thickness = 5
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[connection signal="body_entered" from="ZombieDetection" to="." method="_on_zombie_entered"]
+[connection signal="body_exited" from="ZombieDetection" to="." method="_on_zombie_detection_body_exited"]
+
+[editable path="model"]

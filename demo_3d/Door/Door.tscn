@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://cb8gqfkqdud88"]
+
+[ext_resource type="Script" uid="uid://2n06vac1jmiu" path="res://demo_3d/Door/Door.gd" id="1_4b8uq"]
+[ext_resource type="PackedScene" uid="uid://bial8304pw6o" path="res://assets/Door/Door.glb" id="1_rhrlp"]
+[ext_resource type="Script" uid="uid://ks01bjowh4um" path="res://demo_3d/Door/TransitionArea3D.gd" id="3_jqgl5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rhrlp"]
+size = Vector3(1.791748, 2.9047241, 0.39544678)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4b8uq"]
+size = Vector3(1, 2.9301758, 1)
+
+[node name="Door" type="StaticBody3D"]
+collision_layer = 9
+script = ExtResource("1_4b8uq")
+
+[node name="Root Scene" parent="." instance=ExtResource("1_rhrlp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008422852, 1.7154846, 0.0101623535)
+shape = SubResource("BoxShape3D_rhrlp")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6659379)
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3_jqgl5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5900259, 0.03728628)
+shape = SubResource("BoxShape3D_4b8uq")
+
+[node name="Area3D2" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.85458887)
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3_jqgl5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5900259, 0.12978113)
+shape = SubResource("BoxShape3D_4b8uq")

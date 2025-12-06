@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cewq5vqxiearu"]
+
+[ext_resource type="Script" uid="uid://1t0mishspble" path="res://demo_3d/NPC/ShootRaycast.gd" id="1_66c0b"]
+
+[node name="ShootRaycast" type="RayCast3D"]
+collision_mask = 16
+hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false
+debug_shape_custom_color = Color(0.93333334, 0, 0, 1)
+debug_shape_thickness = 5
+script = ExtResource("1_66c0b")
+damage = 4.0

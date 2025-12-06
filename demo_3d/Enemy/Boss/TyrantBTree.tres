@@ -1,0 +1,143 @@
+[gd_resource type="BehaviorTree" load_steps=33 format=3 uid="uid://8waxqyjf6rkr"]
+
+[ext_resource type="Script" uid="uid://b53u4h0700oo4" path="res://demo/ai/tasks/GetRandomNodeInGroup.gd" id="2_3hnc4"]
+[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="2_a41lr"]
+[ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo/ai/tasks/in_range.gd" id="2_ipeeo"]
+[ext_resource type="Script" uid="uid://qjiowgtyjq6r" path="res://demo/ai/tasks/MoveForward3D.gd" id="2_uwk7a"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_q67ci"]
+var/WALK_SPEED/name = &"WALK_SPEED"
+var/WALK_SPEED/type = 3
+var/WALK_SPEED/value = 3.0
+var/WALK_SPEED/hint = 0
+var/WALK_SPEED/hint_string = ""
+var/RUNNING_SPEED/name = &"RUNNING_SPEED"
+var/RUNNING_SPEED/type = 3
+var/RUNNING_SPEED/value = 6.0
+var/RUNNING_SPEED/hint = 0
+var/RUNNING_SPEED/hint_string = ""
+var/CURRENT_SPEED/name = &"CURRENT_SPEED"
+var/CURRENT_SPEED/type = 3
+var/CURRENT_SPEED/value = 3.0
+var/CURRENT_SPEED/hint = 0
+var/CURRENT_SPEED/hint_string = ""
+
+[sub_resource type="BTAction" id="BTAction_x7bb8"]
+script = ExtResource("2_3hnc4")
+group = &"Human"
+
+[sub_resource type="BTCooldown" id="BTCooldown_3hnc4"]
+children = [SubResource("BTAction_x7bb8")]
+
+[sub_resource type="BBVariant" id="BBVariant_ipeeo"]
+resource_name = "$RUNNING_SPEED"
+value_source = 1
+variable = &"RUNNING_SPEED"
+
+[sub_resource type="BTSetVar" id="BTSetVar_uwk7a"]
+variable = &"CURRENT_SPEED"
+value = SubResource("BBVariant_ipeeo")
+
+[sub_resource type="BBNode" id="BBNode_x7bb8"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_1m5q2"]
+animation_player = SubResource("BBNode_x7bb8")
+animation_name = &"EnemyArmature|EnemyArmature|EnemyArmature|Run"
+
+[sub_resource type="BBVariant" id="BBVariant_3hnc4"]
+resource_name = "false"
+saved_value = false
+type = 1
+
+[sub_resource type="BBNode" id="BBNode_1m5q2"]
+resource_name = "."
+saved_value = NodePath(".")
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_qe3wx"]
+node = SubResource("BBNode_1m5q2")
+method = &"toggle_collision_shape"
+args = Array[BBVariant]([SubResource("BBVariant_3hnc4")])
+
+[sub_resource type="BTAction" id="BTAction_3hnc4"]
+script = ExtResource("2_uwk7a")
+duration = 5.0
+
+[sub_resource type="BBVariant" id="BBVariant_uwk7a"]
+resource_name = "true"
+saved_value = true
+type = 1
+
+[sub_resource type="BBNode" id="BBNode_5emqc"]
+resource_name = "."
+saved_value = NodePath(".")
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_uxkok"]
+node = SubResource("BBNode_5emqc")
+method = &"toggle_collision_shape"
+args = Array[BBVariant]([SubResource("BBVariant_uwk7a")])
+
+[sub_resource type="BTSequence" id="BTSequence_1m5q2"]
+custom_name = "RunAndPunch"
+children = [SubResource("BTSetVar_uwk7a"), SubResource("BTPlayAnimation_1m5q2"), SubResource("BTCallMethod_qe3wx"), SubResource("BTAction_3hnc4"), SubResource("BTCallMethod_uxkok")]
+
+[sub_resource type="BTProbability" id="BTProbability_a41lr"]
+children = [SubResource("BTSequence_1m5q2")]
+run_chance = 0.25
+
+[sub_resource type="BTCooldown" id="BTCooldown_uwk7a"]
+children = [SubResource("BTProbability_a41lr")]
+duration = 6.0
+start_cooled = true
+
+[sub_resource type="BTCondition" id="BTCondition_uwk7a"]
+script = ExtResource("2_ipeeo")
+distance_min = 2.0
+distance_max = 3.0
+
+[sub_resource type="BBNode" id="BBNode_3hnc4"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_x7bb8"]
+await_completion = 1.0
+animation_player = SubResource("BBNode_3hnc4")
+animation_name = &"EnemyArmature|EnemyArmature|EnemyArmature|Attack"
+
+[sub_resource type="BTSequence" id="BTSequence_x7bb8"]
+custom_name = "Punch"
+children = [SubResource("BTCondition_uwk7a"), SubResource("BTPlayAnimation_x7bb8")]
+
+[sub_resource type="BBVariant" id="BBVariant_a41lr"]
+resource_name = "$WALK_SPEED"
+value_source = 1
+variable = &"WALK_SPEED"
+
+[sub_resource type="BTSetVar" id="BTSetVar_ipeeo"]
+variable = &"CURRENT_SPEED"
+value = SubResource("BBVariant_a41lr")
+
+[sub_resource type="BTAction" id="BTAction_uwk7a"]
+script = ExtResource("2_a41lr")
+
+[sub_resource type="BBNode" id="BBNode_uwk7a"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_3hnc4"]
+animation_player = SubResource("BBNode_uwk7a")
+animation_name = &"EnemyArmature|EnemyArmature|EnemyArmature|Walk"
+blend = 1.0
+
+[sub_resource type="BTSequence" id="BTSequence_3hnc4"]
+custom_name = "WalkingTowards"
+children = [SubResource("BTSetVar_ipeeo"), SubResource("BTAction_uwk7a"), SubResource("BTPlayAnimation_3hnc4")]
+
+[sub_resource type="BTSelector" id="BTSelector_qe3wx"]
+custom_name = "Tyrant"
+children = [SubResource("BTCooldown_3hnc4"), SubResource("BTCooldown_uwk7a"), SubResource("BTSequence_x7bb8"), SubResource("BTSequence_3hnc4")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_q67ci")
+root_task = SubResource("BTSelector_qe3wx")

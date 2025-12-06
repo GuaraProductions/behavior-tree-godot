@@ -1,0 +1,53 @@
+[gd_resource type="BehaviorTree" load_steps=10 format=3 uid="uid://4aixfjbmvm44"]
+
+[ext_resource type="Script" uid="uid://dmnph36wl8ut8" path="res://demo/ai/tasks/Patrol.gd" id="1_kanm4"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_mbiha"]
+var/CURRENT_STATE/name = &"CURRENT_STATE"
+var/CURRENT_STATE/type = 21
+var/CURRENT_STATE/value = &"PATROL"
+var/CURRENT_STATE/hint = 2
+var/CURRENT_STATE/hint_string = "PATROL,SHOOT_PLAYER"
+var/PATROL_STATE/name = &"PATROL_STATE"
+var/PATROL_STATE/type = 21
+var/PATROL_STATE/value = &"PATROL"
+var/PATROL_STATE/hint = 0
+var/PATROL_STATE/hint_string = ""
+var/SHOOT_PLAYER/name = &"SHOOT_PLAYER"
+var/SHOOT_PLAYER/type = 21
+var/SHOOT_PLAYER/value = &"SHOOT_PLAYER"
+var/SHOOT_PLAYER/hint = 0
+var/SHOOT_PLAYER/hint_string = ""
+
+[sub_resource type="BBVariant" id="BBVariant_ruxe5"]
+resource_name = "$PATROL_STATE"
+value_source = 1
+variable = &"PATROL_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_vyxjm"]
+variable = &"CURRENT_STATE"
+value = SubResource("BBVariant_ruxe5")
+
+[sub_resource type="BTAction" id="BTAction_1mv4q"]
+script = ExtResource("1_kanm4")
+
+[sub_resource type="BBNode" id="BBNode_ruxe5"]
+resource_name = "model/AnimationPlayer"
+saved_value = NodePath("model/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_vyxjm"]
+animation_player = SubResource("BBNode_ruxe5")
+animation_name = &"CharacterArmature|Walk"
+blend = 1.0
+
+[sub_resource type="BTSequence" id="BTSequence_8fi6q"]
+custom_name = "PATROL"
+children = [SubResource("BTCheckVar_vyxjm"), SubResource("BTAction_1mv4q"), SubResource("BTPlayAnimation_vyxjm")]
+
+[sub_resource type="BTSelector" id="BTSelector_6h1dy"]
+custom_name = "EnemySoldier"
+children = [SubResource("BTSequence_8fi6q")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_mbiha")
+root_task = SubResource("BTSelector_6h1dy")

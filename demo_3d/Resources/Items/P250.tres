@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cgi3ytx2t3y1p"]
+
+[ext_resource type="Script" uid="uid://ddrfjqv0lelab" path="res://demo_3d/Resources/Gun.gd" id="1_upkpg"]
+[ext_resource type="Texture2D" uid="uid://duqu6i4oeqeh8" path="res://assets/Png/P250.png" id="2_dra08"]
+
+[resource]
+script = ExtResource("1_upkpg")
+ammo_in_cartridge = 15
+cartridge_size = 15
+name = "P250"
+texture = ExtResource("2_dra08")
+descricao = "A P250"
+metadata/_custom_type_script = "uid://ddrfjqv0lelab"

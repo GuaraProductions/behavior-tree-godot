@@ -1,0 +1,225 @@
+[gd_resource type="BehaviorTree" load_steps=49 format=3 uid="uid://4aixfjbmvm44"]
+
+[ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo/ai/tasks/in_range.gd" id="1_4pg55"]
+[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="1_fo6a7"]
+[ext_resource type="Script" uid="uid://dmnph36wl8ut8" path="res://demo/ai/tasks/Patrol.gd" id="1_lfqpk"]
+[ext_resource type="Script" uid="uid://bj3smfx7w8pnl" path="res://demo/ai/tasks/GrabPlayer.gd" id="3_awbmw"]
+[ext_resource type="Script" uid="uid://c4luc321utkog" path="res://demo/ai/tasks/Push.gd" id="4_7l3la"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_mbiha"]
+var/current_state/name = &"current_state"
+var/current_state/type = 21
+var/current_state/value = &"PATROL"
+var/current_state/hint = 2
+var/current_state/hint_string = "PATROL,SHOOT_PLAYER"
+var/PATROL_STATE/name = &"PATROL_STATE"
+var/PATROL_STATE/type = 21
+var/PATROL_STATE/value = &"PATROL"
+var/PATROL_STATE/hint = 0
+var/PATROL_STATE/hint_string = ""
+var/SHOOT_PLAYER/name = &"SHOOT_PLAYER"
+var/SHOOT_PLAYER/type = 21
+var/SHOOT_PLAYER/value = &"SHOOT_PLAYER"
+var/SHOOT_PLAYER/hint = 0
+var/SHOOT_PLAYER/hint_string = ""
+var/IDLE_STATE/name = &"IDLE_STATE"
+var/IDLE_STATE/type = 21
+var/IDLE_STATE/value = &"IDLE"
+var/IDLE_STATE/hint = 0
+var/IDLE_STATE/hint_string = ""
+var/PURSUE_STATE/name = &"PURSUE_STATE"
+var/PURSUE_STATE/type = 21
+var/PURSUE_STATE/value = &"PURSUE"
+var/PURSUE_STATE/hint = 0
+var/PURSUE_STATE/hint_string = ""
+var/finished_path/name = &"finished_path"
+var/finished_path/type = 1
+var/finished_path/value = false
+var/finished_path/hint = 0
+var/finished_path/hint_string = ""
+var/CURRENT_SPEED/name = &"CURRENT_SPEED"
+var/CURRENT_SPEED/type = 3
+var/CURRENT_SPEED/value = 1.0
+var/CURRENT_SPEED/hint = 0
+var/CURRENT_SPEED/hint_string = ""
+
+[sub_resource type="BBVariant" id="BBVariant_fo6a7"]
+resource_name = "$PURSUE_STATE"
+value_source = 1
+variable = &"PURSUE_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_4pg55"]
+variable = &"current_state"
+value = SubResource("BBVariant_fo6a7")
+
+[sub_resource type="BTCondition" id="BTCondition_xme21"]
+script = ExtResource("1_4pg55")
+distance_min = 2.0
+distance_max = 3.0
+
+[sub_resource type="BTAction" id="BTAction_ayq1w"]
+script = ExtResource("3_awbmw")
+
+[sub_resource type="BBNode" id="BBNode_awbmw"]
+resource_name = "."
+saved_value = NodePath(".")
+
+[sub_resource type="BTCallMethod" id="BTCallMethod_ayq1w"]
+node = SubResource("BBNode_awbmw")
+method = &"bite"
+
+[sub_resource type="BTAction" id="BTAction_6q3j3"]
+custom_name = "PushZombie"
+script = ExtResource("4_7l3la")
+
+[sub_resource type="BTDelay" id="BTDelay_7l3la"]
+children = [SubResource("BTAction_6q3j3")]
+seconds = 3.2
+
+[sub_resource type="BTRandomWait" id="BTRandomWait_twnpe"]
+max_duration = 1.5
+
+[sub_resource type="BTSequence" id="BTSequence_fo6a7"]
+custom_name = "BITE_PLAYER"
+children = [SubResource("BTCheckVar_4pg55"), SubResource("BTCondition_xme21"), SubResource("BTAction_ayq1w"), SubResource("BTCallMethod_ayq1w"), SubResource("BTDelay_7l3la"), SubResource("BTRandomWait_twnpe")]
+
+[sub_resource type="BBVariant" id="BBVariant_awbmw"]
+resource_name = "$PURSUE_STATE"
+value_source = 1
+variable = &"PURSUE_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_ayq1w"]
+variable = &"current_state"
+value = SubResource("BBVariant_awbmw")
+
+[sub_resource type="BBVariant" id="BBVariant_6q3j3"]
+resource_name = "true"
+saved_value = true
+type = 1
+
+[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_bimhv"]
+property = &"target_in_range"
+value = SubResource("BBVariant_6q3j3")
+
+[sub_resource type="BTAction" id="BTAction_4pg55"]
+script = ExtResource("1_fo6a7")
+
+[sub_resource type="BBNode" id="BBNode_xme21"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_twnpe"]
+animation_player = SubResource("BBNode_xme21")
+animation_name = &"Zombie|ZombieWalk"
+blend = 1.0
+
+[sub_resource type="BTSequence" id="BTSequence_rudhh"]
+custom_name = "FollowPlayerMovement"
+children = [SubResource("BTCheckAgentProperty_bimhv"), SubResource("BTAction_4pg55"), SubResource("BTPlayAnimation_twnpe")]
+
+[sub_resource type="BBVariant" id="BBVariant_4g8ib"]
+resource_name = "$PATROL_STATE"
+value_source = 1
+variable = &"PATROL_STATE"
+
+[sub_resource type="BTSetVar" id="BTSetVar_n0qi3"]
+variable = &"current_state"
+value = SubResource("BBVariant_4g8ib")
+
+[sub_resource type="BTSequence" id="BTSequence_nj6pd"]
+custom_name = "PlayerEscaped"
+children = [SubResource("BTSetVar_n0qi3")]
+
+[sub_resource type="BTSelector" id="BTSelector_fg354"]
+custom_name = "AfterPlayer"
+children = [SubResource("BTSequence_rudhh"), SubResource("BTSequence_nj6pd")]
+
+[sub_resource type="BTSequence" id="BTSequence_7l3la"]
+custom_name = "PURSUE"
+children = [SubResource("BTCheckVar_ayq1w"), SubResource("BTSelector_fg354")]
+
+[sub_resource type="BBVariant" id="BBVariant_0vhnx"]
+resource_name = "true"
+saved_value = true
+type = 1
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_2phs7"]
+variable = &"finished_path"
+value = SubResource("BBVariant_0vhnx")
+
+[sub_resource type="BBNode" id="BBNode_lfqpk"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_1mv4q"]
+animation_player = SubResource("BBNode_lfqpk")
+animation_name = &"Zombie|ZombieIdle"
+blend = 2.0
+
+[sub_resource type="BTRandomWait" id="BTRandomWait_kanm4"]
+min_duration = 2.0
+max_duration = 4.0
+
+[sub_resource type="BBVariant" id="BBVariant_2phs7"]
+resource_name = "false"
+saved_value = false
+type = 1
+
+[sub_resource type="BTSetVar" id="BTSetVar_pq8o6"]
+variable = &"finished_path"
+value = SubResource("BBVariant_2phs7")
+
+[sub_resource type="BTSequence" id="BTSequence_26wpw"]
+custom_name = "IDLE"
+children = [SubResource("BTCheckVar_2phs7"), SubResource("BTPlayAnimation_1mv4q"), SubResource("BTRandomWait_kanm4"), SubResource("BTSetVar_pq8o6")]
+
+[sub_resource type="BBVariant" id="BBVariant_ruxe5"]
+resource_name = "$PATROL_STATE"
+value_source = 1
+variable = &"PATROL_STATE"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_vyxjm"]
+variable = &"current_state"
+value = SubResource("BBVariant_ruxe5")
+
+[sub_resource type="BTAction" id="BTAction_1mv4q"]
+script = ExtResource("1_lfqpk")
+
+[sub_resource type="BBNode" id="BBNode_fo6a7"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_vyxjm"]
+animation_player = SubResource("BBNode_fo6a7")
+animation_name = &"Zombie|ZombieWalk"
+blend = 1.0
+
+[sub_resource type="BBVariant" id="BBVariant_4pg55"]
+resource_name = "true"
+saved_value = true
+type = 1
+
+[sub_resource type="BTCheckAgentProperty" id="BTCheckAgentProperty_xme21"]
+property = &"target_in_range"
+value = SubResource("BBVariant_4pg55")
+
+[sub_resource type="BBVariant" id="BBVariant_7l3la"]
+resource_name = "$PURSUE_STATE"
+value_source = 1
+variable = &"PURSUE_STATE"
+
+[sub_resource type="BTSetVar" id="BTSetVar_awbmw"]
+variable = &"current_state"
+value = SubResource("BBVariant_7l3la")
+
+[sub_resource type="BTSequence" id="BTSequence_8fi6q"]
+custom_name = "PATROL"
+children = [SubResource("BTCheckVar_vyxjm"), SubResource("BTAction_1mv4q"), SubResource("BTPlayAnimation_vyxjm"), SubResource("BTCheckAgentProperty_xme21"), SubResource("BTSetVar_awbmw")]
+
+[sub_resource type="BTSelector" id="BTSelector_6h1dy"]
+custom_name = "Zombie"
+children = [SubResource("BTSequence_fo6a7"), SubResource("BTSequence_7l3la"), SubResource("BTSequence_26wpw"), SubResource("BTSequence_8fi6q")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_mbiha")
+root_task = SubResource("BTSelector_6h1dy")

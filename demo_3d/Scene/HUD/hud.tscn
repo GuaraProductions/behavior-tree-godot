@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8oc54wm6wi83"]
+
+[ext_resource type="Script" uid="uid://cp0wr85m72krb" path="res://demo_3d/Scene/HUD/hud.gd" id="1_poyqb"]
+[ext_resource type="PackedScene" uid="uid://djqvhcxk3ucus" path="res://demo_3d/UI/Inventory.tscn" id="2_bxlry"]
+[ext_resource type="Resource" uid="uid://x4777m5ny6fx" path="res://demo_3d/Resources/States/InventoryState.tres" id="2_thleb"]
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_poyqb")
+inventory_state = ExtResource("2_thleb")
+
+[node name="_" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 35
+
+[node name="HUDHelp" type="Label" parent="_"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 38
+text = "Pressione \"E\" para interagir"
+horizontal_alignment = 1
+
+[node name="Background" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Inventory" parent="." instance=ExtResource("2_bxlry")]
+process_mode = 3
+visible = false
