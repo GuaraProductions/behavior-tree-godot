@@ -10,4 +10,4 @@ O código ainda está com problemas, em breve devo consertar isso (ou se você t
 
 ## Licença
 
-MIT
+O código do projeto é licenciado na licença MIT, e os assets da demo original do LimboAI é licenciado pela CC4.0
