@@ -1,5 +1,6 @@
-[gd_resource type="BehaviorTree" load_steps=33 format=3 uid="uid://8waxqyjf6rkr"]
+[gd_resource type="BehaviorTree" load_steps=47 format=3 uid="uid://8waxqyjf6rkr"]
 
+[ext_resource type="Script" uid="uid://76lcgj7shhkq" path="res://demo/ai/tasks/TargetIsDead.gd" id="1_3hnc4"]
 [ext_resource type="Script" uid="uid://b53u4h0700oo4" path="res://demo/ai/tasks/GetRandomNodeInGroup.gd" id="2_3hnc4"]
 [ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="2_a41lr"]
 [ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo/ai/tasks/in_range.gd" id="2_ipeeo"]
@@ -22,11 +23,35 @@ var/CURRENT_SPEED/value = 3.0
 var/CURRENT_SPEED/hint = 0
 var/CURRENT_SPEED/hint_string = ""
 
+[sub_resource type="BTCondition" id="BTCondition_3hnc4"]
+script = ExtResource("1_3hnc4")
+
+[sub_resource type="BBVariant" id="BBVariant_x7bb8"]
+resource_name = "<null>"
+saved_value = null
+
+[sub_resource type="BTSetVar" id="BTSetVar_1m5q2"]
+variable = &"target"
+value = SubResource("BBVariant_x7bb8")
+
+[sub_resource type="BTAction" id="BTAction_1m5q2"]
+script = ExtResource("2_3hnc4")
+group = &"Human"
+
+[sub_resource type="BTSequence" id="BTSequence_qe3wx"]
+custom_name = "_"
+children = [SubResource("BTCondition_3hnc4"), SubResource("BTSetVar_1m5q2"), SubResource("BTAction_1m5q2")]
+
+[sub_resource type="BTAlwaysFail" id="BTAlwaysFail_3hnc4"]
+custom_name = "TargetIsDead"
+children = [SubResource("BTSequence_qe3wx")]
+
 [sub_resource type="BTAction" id="BTAction_x7bb8"]
 script = ExtResource("2_3hnc4")
 group = &"Human"
 
 [sub_resource type="BTCooldown" id="BTCooldown_3hnc4"]
+custom_name = "FindNewTargetToPursuit"
 children = [SubResource("BTAction_x7bb8")]
 
 [sub_resource type="BBVariant" id="BBVariant_ipeeo"]
@@ -87,9 +112,16 @@ children = [SubResource("BTSequence_1m5q2")]
 run_chance = 0.25
 
 [sub_resource type="BTCooldown" id="BTCooldown_uwk7a"]
+custom_name = "Charge"
 children = [SubResource("BTProbability_a41lr")]
 duration = 6.0
 start_cooled = true
+
+[sub_resource type="BTCondition" id="BTCondition_x7bb8"]
+script = ExtResource("1_3hnc4")
+
+[sub_resource type="BTInvert" id="BTInvert_1m5q2"]
+children = [SubResource("BTCondition_x7bb8")]
 
 [sub_resource type="BTCondition" id="BTCondition_uwk7a"]
 script = ExtResource("2_ipeeo")
@@ -107,7 +139,16 @@ animation_name = &"EnemyArmature|EnemyArmature|EnemyArmature|Attack"
 
 [sub_resource type="BTSequence" id="BTSequence_x7bb8"]
 custom_name = "Punch"
-children = [SubResource("BTCondition_uwk7a"), SubResource("BTPlayAnimation_x7bb8")]
+children = [SubResource("BTInvert_1m5q2"), SubResource("BTCondition_uwk7a"), SubResource("BTPlayAnimation_x7bb8")]
+
+[sub_resource type="BBVariant" id="BBVariant_qe3wx"]
+resource_name = "<null>"
+saved_value = null
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_5emqc"]
+variable = &"target"
+check_type = 5
+value = SubResource("BBVariant_qe3wx")
 
 [sub_resource type="BBVariant" id="BBVariant_a41lr"]
 resource_name = "$WALK_SPEED"
@@ -132,11 +173,23 @@ blend = 1.0
 
 [sub_resource type="BTSequence" id="BTSequence_3hnc4"]
 custom_name = "WalkingTowards"
-children = [SubResource("BTSetVar_ipeeo"), SubResource("BTAction_uwk7a"), SubResource("BTPlayAnimation_3hnc4")]
+children = [SubResource("BTCheckVar_5emqc"), SubResource("BTSetVar_ipeeo"), SubResource("BTAction_uwk7a"), SubResource("BTPlayAnimation_3hnc4")]
+
+[sub_resource type="BBNode" id="BBNode_uxkok"]
+resource_name = "Root Scene/AnimationPlayer"
+saved_value = NodePath("Root Scene/AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_1qpi6"]
+animation_player = SubResource("BBNode_uxkok")
+animation_name = &"EnemyArmature|EnemyArmature|EnemyArmature|Idle"
+
+[sub_resource type="BTSequence" id="BTSequence_bicew"]
+custom_name = "Idle"
+children = [SubResource("BTPlayAnimation_1qpi6")]
 
 [sub_resource type="BTSelector" id="BTSelector_qe3wx"]
 custom_name = "Tyrant"
-children = [SubResource("BTCooldown_3hnc4"), SubResource("BTCooldown_uwk7a"), SubResource("BTSequence_x7bb8"), SubResource("BTSequence_3hnc4")]
+children = [SubResource("BTAlwaysFail_3hnc4"), SubResource("BTCooldown_3hnc4"), SubResource("BTCooldown_uwk7a"), SubResource("BTSequence_x7bb8"), SubResource("BTSequence_3hnc4"), SubResource("BTSequence_bicew")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_q67ci")

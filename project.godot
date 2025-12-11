@@ -15,10 +15,6 @@ run/main_scene="res://demo/scenes/showcase.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://demo/assets/icon.svg"
 
-[autoload]
-
-DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
-
 [display]
 
 window/size/window_width_override=1280
@@ -28,10 +24,6 @@ window/stretch/mode="canvas_items"
 [editor]
 
 movie_writer/movie_file="D:/code/limboai+v1.4.1.demo-project/teste.ogv"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [input]
 

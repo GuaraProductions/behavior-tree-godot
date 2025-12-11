@@ -1,9 +1,10 @@
-[gd_scene load_steps=23 format=3 uid="uid://dapayqwmkk37p"]
+[gd_scene load_steps=25 format=3 uid="uid://dapayqwmkk37p"]
 
 [ext_resource type="Script" uid="uid://d3n3runqr6071" path="res://demo_3d/Player/Player.gd" id="1_16vnx"]
 [ext_resource type="PackedScene" uid="uid://yv28uqaurc2w" path="res://assets/SWAT.glb" id="2_qi81g"]
 [ext_resource type="PackedScene" uid="uid://cewq5vqxiearu" path="res://demo_3d/NPC/ShootRaycast.tscn" id="2_xgevt"]
 [ext_resource type="PackedScene" uid="uid://bp240qscu7h10" path="res://assets/Ultimate Guns Pack-glb/Pistol-J3i9KDQ3kt.glb" id="3_qi81g"]
+[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/Hurtbox/Hurtbox.tscn" id="5_vv73p"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_16vnx"]
 animation = &"CharacterArmature|Idle"
@@ -70,8 +71,11 @@ graph_offset = Vector2(64.98065, -287.15836)
 radius = 0.45654297
 height = 3.81261
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0pu15"]
+size = Vector3(1.1582031, 3.6740112, 0.873291)
+
 [node name="Player" type="CharacterBody3D" groups=["Player"]]
-collision_layer = 57
+collision_layer = 41
 script = ExtResource("1_16vnx")
 shoot_raycast = ExtResource("2_xgevt")
 life_points = 1
@@ -151,5 +155,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8949647, 0.8435186)
 
 [node name="FiringWaitTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Hurtbox" parent="." instance=ExtResource("5_vv73p")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0126953125, 1.8215637, 0.23303223)
+shape = SubResource("BoxShape3D_0pu15")
 
 [editable path="model"]

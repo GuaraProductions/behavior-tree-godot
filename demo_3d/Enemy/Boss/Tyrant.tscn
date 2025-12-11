@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b6e4gjhdhhp6u" path="res://demo_3d/Enemy/Boss/Tyrant.gd" id="1_2dcy3"]
 [ext_resource type="PackedScene" uid="uid://dpcyua3au7vww" path="res://assets/Giant.glb" id="1_xtmpv"]
 [ext_resource type="BehaviorTree" uid="uid://8waxqyjf6rkr" path="res://demo_3d/Enemy/Boss/TyrantBTree.tres" id="3_0vlm8"]
-[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/DamageArea/DamageArea.tscn" id="4_gyygf"]
+[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/Hurtbox/Hurtbox.tscn" id="4_gyygf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2dcy3"]
 size = Vector3(2.9481812, 3.878662, 2.0272217)
@@ -16,10 +16,10 @@ var/RUNNING_SPEED/hint = 0
 var/RUNNING_SPEED/hint_string = ""
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xtmpv"]
-size = Vector3(2.9523926, 1, 1.5697021)
+size = Vector3(2.9523926, 1, 1.3986206)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fy6ru"]
-size = Vector3(2.6601563, 4.532715, 2.138733)
+size = Vector3(2.6601563, 3.921753, 1.810318)
 
 [node name="Tyrant" type="CharacterBody3D"]
 collision_layer = 5
@@ -31,26 +31,15 @@ default_upward_force = 50.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.227)
 
 [node name="Skeleton3D" parent="Root Scene/RootNode/EnemyArmature" index="0"]
-bones/1/rotation = Quaternion(1, 1.6226659e-15, -7.54979e-08, -1.3315805e-07)
-bones/3/rotation = Quaternion(1, 1.6226669e-15, -7.54979e-08, -1.3315805e-07)
-bones/6/rotation = Quaternion(1.469368e-39, -1.1920928e-07, 0, 1)
-bones/8/rotation = Quaternion(2.6005886e-09, -3.4549974e-08, 0.99570984, -0.09253133)
-bones/10/rotation = Quaternion(-2.3999615e-07, -5.661117e-08, 0.9957098, 0.09253134)
-
-[node name="Leg_L_end" parent="Root Scene/RootNode/EnemyArmature/Skeleton3D" index="0"]
-transform = Transform3D(1, 6.4906627e-15, -8.742277e-08, 8.742276e-08, 2.3087445e-07, 0.99999994, 2.6674352e-14, -0.99999994, 2.3087445e-07, 0.004780415, 8.108783e-05, 0.0012245122)
-
-[node name="Leg_R_end" parent="Root Scene/RootNode/EnemyArmature/Skeleton3D" index="1"]
-transform = Transform3D(1, 6.4906678e-15, -8.742277e-08, 8.742276e-08, 2.3087445e-07, 0.99999994, 2.6674352e-14, -0.99999994, 2.3087445e-07, -0.004780415, 8.1087695e-05, 0.0012245122)
-
-[node name="Head_end" parent="Root Scene/RootNode/EnemyArmature/Skeleton3D" index="2"]
-transform = Transform3D(1, 0, -1.4210855e-14, -1.4210855e-14, -1.19209275e-07, -0.99999994, -1.6940659e-21, 0.9999998, -1.1920929e-07, 3.9920067e-11, -0.007875173, 0.039239705)
+bones/6/rotation = Quaternion(1.469368e-39, -1.19209275e-07, 0, 1)
+bones/8/rotation = Quaternion(2.6005882e-09, -3.4549974e-08, 0.9957098, -0.09253134)
+bones/10/rotation = Quaternion(-2.3999618e-07, -5.6611157e-08, 0.9957098, 0.09253134)
 
 [node name="Arm_L_end" parent="Root Scene/RootNode/EnemyArmature/Skeleton3D" index="3"]
-transform = Transform3D(-0.9828759, 0.18426865, 2.4999133e-07, -2.1115424e-07, 2.3038572e-07, -0.99999994, -0.18426865, -0.9828757, -1.875315e-07, 0.012608148, 0.0012269281, 0.012348773)
+transform = Transform3D(-0.9828759, 0.18426868, 2.4999133e-07, -2.1115424e-07, 2.3038572e-07, -0.99999994, -0.18426868, -0.9828757, -1.875315e-07, 0.012608149, 0.0012269281, 0.012348773)
 
 [node name="Arm_R_end" parent="Root Scene/RootNode/EnemyArmature/Skeleton3D" index="4"]
-transform = Transform3D(-0.9828759, -0.18426868, -2.4999116e-07, 2.1115402e-07, 2.3038575e-07, -0.99999994, 0.18426868, -0.98287576, -1.8753157e-07, -0.01260815, 0.0012269281, 0.012348773)
+transform = Transform3D(-0.9828759, -0.18426868, -2.4999122e-07, 2.1115407e-07, 2.3038574e-07, -0.99999994, 0.18426868, -0.98287576, -1.8753153e-07, -0.01260815, 0.0012269281, 0.012348773)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027923584, 1.9693604, 0.17034912)
@@ -61,14 +50,15 @@ unique_name_in_owner = true
 behavior_tree = ExtResource("3_0vlm8")
 blackboard_plan = SubResource("BlackboardPlan_2dcy3")
 
-[node name="HitArea" type="Area3D" parent="."]
+[node name="HitBox" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9189649, 1.7811322)
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05456543, 0, 0.28485107)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05456543, 0, 0.37039185)
 shape = SubResource("BoxShape3D_xtmpv")
+disabled = true
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
@@ -91,15 +81,14 @@ target_position = Vector3(1, 0, 1)
 debug_shape_custom_color = Color(1, 0.300051, 0.236805, 1)
 debug_shape_thickness = 5
 
-[node name="DamageArea" parent="." instance=ExtResource("4_gyygf")]
-collision_mask = 0
+[node name="Hurtbox" parent="." instance=ExtResource("4_gyygf")]
 
-[node name="Collision" parent="DamageArea" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4716797, 1.7663574, 0.39559937)
+[node name="Collision" parent="Hurtbox" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.953845, 0.01915741)
 shape = SubResource("BoxShape3D_fy6ru")
 
-[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]
-[connection signal="damage_taken" from="DamageArea" to="." method="_on_damage_area_damage_taken"]
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="damage_taken" from="Hurtbox" to="." method="_on_damage_area_damage_taken"]
 
 [editable path="Root Scene"]
-[editable path="DamageArea"]
+[editable path="Hurtbox"]

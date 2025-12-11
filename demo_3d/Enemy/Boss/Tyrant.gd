@@ -9,8 +9,8 @@ const TYRANT_RAYCAST_GROUP : String = "TyrantRaycasts"
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 @onready var bt_player: BTPlayer = %BTPlayer
 @onready var main_ray_cast_3d: RayCast3D = %RayCast3D
-@onready var hit_area_collision: CollisionShape3D = $HitArea/CollisionShape3D
-@onready var hit_area: Area3D = $HitArea
+@onready var hit_area_collision: CollisionShape3D = $HitBox/CollisionShape3D
+@onready var hit_area: Area3D = $HitBox
 @onready var animation_player: AnimationPlayer = $"Root Scene/AnimationPlayer"
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 
@@ -43,6 +43,10 @@ func toggle_collision_shape(value: bool) -> void:
 	
 func move(p_velocity: Vector3) -> void:
 	velocity = lerp(velocity, p_velocity, 0.2)
+	
+	if not is_on_floor():
+		velocity += get_gravity()  # Gravity is added to the Y component of the velocity.
+	
 	move_and_slide()
 
 func follow_target(delta: float, speed: float) -> void:
@@ -70,19 +74,8 @@ func get_facing() -> Vector3:
 
 func is_colliding() -> bool:
 	return get_tree().get_nodes_in_group(TYRANT_RAYCAST_GROUP).any(func(raycast: RayCast3D): return raycast.is_colliding())
-
-func _on_hit_area_body_entered(body) -> void:
-	print("_on_hit_area_body_entered")
-	var direction = body.global_position - global_position
 	
-	body.apply_knockback(direction, default_knockback_force, default_upward_force)
-
-func _physics_process(delta: float) -> void:
-	print(hit_area.get_overlapping_bodies())
-	
-
 func _on_damage_area_damage_taken(damage: Variant) -> void:
-	
 	if dead:
 		return
 	
@@ -96,3 +89,15 @@ func _on_damage_area_damage_taken(damage: Variant) -> void:
 		set_process(false)
 		bt_player.active = false
 		animation_player.play("EnemyArmature|EnemyArmature|EnemyArmature|Death")
+
+
+func _on_hit_box_area_entered(area: Area3D) -> void:
+	
+	var body = area.get_parent_node_3d()
+	
+	if body == self:
+		return
+	
+	var direction = body.global_position - global_position
+	
+	body.apply_knockback(direction, default_knockback_force, default_upward_force)

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://fwudkk4px0k" path="res://demo_3d/Enemy/Zombie.gd" id="1_qcp80"]
 [ext_resource type="BehaviorTree" uid="uid://4aixfjbmvm44" path="res://demo_3d/Enemy/ZombieBtree.tres" id="3_aug6n"]
 [ext_resource type="PackedScene" uid="uid://bcj0ojcieyi8s" path="res://assets/Zombie/Zombie.glb" id="3_bw0dn"]
-[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/DamageArea/DamageArea.tscn" id="4_quq30"]
+[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/Hurtbox/Hurtbox.tscn" id="4_quq30"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbe05"]
 resource_local_to_scene = true

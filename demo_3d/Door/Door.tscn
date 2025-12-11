@@ -29,6 +29,7 @@ script = ExtResource("3_jqgl5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5900259, 0.03728628)
 shape = SubResource("BoxShape3D_4b8uq")
+debug_color = Color(0.8745098, 0.2509804, 0.14117648, 1)
 
 [node name="Area3D2" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.85458887)
@@ -39,3 +40,4 @@ script = ExtResource("3_jqgl5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5900259, 0.12978113)
 shape = SubResource("BoxShape3D_4b8uq")
+debug_color = Color(0.8745098, 0.2509804, 0.14117648, 1)

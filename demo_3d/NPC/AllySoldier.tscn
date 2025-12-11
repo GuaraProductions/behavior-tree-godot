@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://cw1vvl5i5bg7a"]
+[gd_scene load_steps=71 format=3 uid="uid://cw1vvl5i5bg7a"]
 
 [ext_resource type="PackedScene" uid="uid://yv28uqaurc2w" path="res://assets/SWAT.glb" id="1_cbe05"]
 [ext_resource type="Script" uid="uid://bf7kiscw47w24" path="res://demo_3d/NPC/AllySoldier.gd" id="1_mbiha"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="8_2sdw4"]
 [ext_resource type="Script" uid="uid://b7cblhgqo26k6" path="res://demo/ai/tasks/UpdateFacing.gd" id="9_0m4f7"]
 [ext_resource type="Script" uid="uid://bygx15i1xnvaj" path="res://demo/ai/tasks/UpdateFacingToPath.gd" id="9_6k54o"]
+[ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/Hurtbox/Hurtbox.tscn" id="11_irsa4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbe05"]
 resource_local_to_scene = true
@@ -300,8 +301,11 @@ var/CURRENT_SPEED/hint_string = ""
 [sub_resource type="BoxShape3D" id="BoxShape3D_ruxe5"]
 size = Vector3(14.3714, 1, 21.2505)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_irsa4"]
+size = Vector3(0.9428711, 3.6314087, 0.90478516)
+
 [node name="AllySoldier" type="CharacterBody3D"]
-collision_layer = 59
+collision_layer = 43
 script = ExtResource("1_mbiha")
 shoot_raycast = ExtResource("2_2sdw4")
 
@@ -313,48 +317,40 @@ visible = false
 [node name="model" parent="." instance=ExtResource("1_cbe05")]
 
 [node name="Skeleton3D" parent="model/RootNode/CharacterArmature" index="0"]
-bones/1/position = Vector3(9.06439e-06, 0.0165791, -0.000912114)
-bones/5/rotation = Quaternion(0.00363648, 2.25668e-10, -2.13629e-09, 0.999993)
-bones/6/rotation = Quaternion(-0.00947105, 6.77982e-07, -8.58601e-10, 0.999955)
-bones/7/rotation = Quaternion(-0.0245109, -0.000275392, 0.000120303, 0.9997)
-bones/10/rotation = Quaternion(0.674998, -0.403884, -0.387776, -0.480506)
-bones/11/rotation = Quaternion(-0.121328, -0.0295654, -0.184313, 0.974902)
-bones/12/rotation = Quaternion(0.0112397, 0.0177445, 0.0104792, 0.999725)
-bones/14/rotation = Quaternion(-0.0408909, -0.0321456, 0.0670435, 0.996393)
-bones/15/rotation = Quaternion(-0.0790735, 0.0116557, 0.0250531, 0.996486)
-bones/16/rotation = Quaternion(-0.0298723, 0.00978077, 0.00496208, 0.999494)
-bones/19/rotation = Quaternion(-0.0899747, 0.0254326, -0.00615306, 0.9956)
-bones/20/rotation = Quaternion(-0.12041, 0.00623888, -0.0188473, 0.992526)
-bones/21/rotation = Quaternion(-0.0190456, 0.00917197, -0.011121, 0.999715)
-bones/24/rotation = Quaternion(-0.0819329, 0.160517, -0.0365543, 0.982947)
-bones/25/rotation = Quaternion(-0.118164, 0.0402264, -0.0414629, 0.991312)
-bones/26/rotation = Quaternion(-0.0751798, 0.0300851, -0.00748025, 0.996688)
-bones/34/rotation = Quaternion(0.0417278, -0.122015, 0.0851815, 0.987985)
-bones/35/rotation = Quaternion(-0.0885877, -0.0556028, 0.121992, 0.987005)
-bones/37/rotation = Quaternion(-0.477432, 0.846008, 0.0374908, 0.234357)
-bones/38/rotation = Quaternion(-0.777286, 0.177437, -0.069106, 0.599639)
-bones/39/rotation = Quaternion(-0.0181728, 0.0111481, 0.212776, 0.976869)
-bones/42/rotation = Quaternion(0.0914462, 0.0257588, -0.0526983, 0.994081)
-bones/43/rotation = Quaternion(-0.0887832, -0.0113618, -0.0247415, 0.995679)
-bones/44/rotation = Quaternion(-0.621542, -0.0179139, 0.102678, 0.776416)
-bones/46/rotation = Quaternion(0.0266053, 0.0196841, -0.0114354, 0.999387)
-bones/47/rotation = Quaternion(-0.0912545, -0.0281621, 0.0105307, 0.995374)
-bones/48/rotation = Quaternion(-0.578269, 0.100751, -0.0312627, 0.808997)
-bones/49/rotation = Quaternion(-0.64423, -0.00864352, -0.0990049, 0.758348)
-bones/51/rotation = Quaternion(0.0132246, 0.0520619, -0.095416, 0.993987)
-bones/53/rotation = Quaternion(-0.434437, -0.077144, 0.233583, 0.86646)
-bones/54/rotation = Quaternion(-0.558151, -0.0127081, 0.302042, 0.772708)
-bones/56/rotation = Quaternion(0.01941, 0.0737948, -0.202729, 0.976257)
-bones/57/rotation = Quaternion(-0.126589, -0.179584, 0.161972, 0.962024)
-bones/58/rotation = Quaternion(-0.250375, 0.0470092, 0.0880591, 0.962989)
-bones/59/rotation = Quaternion(-0.529398, 0.0520214, 0.036422, 0.845994)
-bones/61/rotation = Quaternion(-0.0987528, -0.54738, 0.343797, 0.756589)
-bones/62/rotation = Quaternion(-0.176504, 0.176174, -0.31691, 0.915083)
-bones/63/rotation = Quaternion(-0.0885877, 0.0556028, -0.121992, 0.987005)
-bones/65/rotation = Quaternion(-0.535617, 0.0211013, 0.835658, -0.119768)
-bones/66/rotation = Quaternion(0.186823, 0.68198, -0.186822, 0.681981)
-bones/68/rotation = Quaternion(0.55499, 0.125435, 0.804817, 0.168885)
-bones/69/rotation = Quaternion(0.167543, -0.686971, 0.167542, 0.686972)
+bones/1/position = Vector3(9.064389e-06, 0.016579056, -0.00091211364)
+bones/1/rotation = Quaternion(-9.796609e-32, 0.2355304, 4.0423962e-31, 0.97186697)
+bones/4/rotation = Quaternion(0.08546471, -0.23748347, 0.011578174, 0.96755534)
+bones/5/rotation = Quaternion(0.003636484, 2.2566837e-10, -2.1362876e-09, 0.99999344)
+bones/6/rotation = Quaternion(0.030685868, 1.424845e-06, -5.1683657e-09, 0.9995291)
+bones/7/rotation = Quaternion(-0.02451087, -0.00027539246, 0.00012030281, 0.99969953)
+bones/10/rotation = Quaternion(0.6749976, -0.40388402, -0.3877761, -0.4805056)
+bones/11/rotation = Quaternion(-0.12132823, -0.029565377, -0.18431336, 0.9749021)
+bones/12/rotation = Quaternion(0.011239722, 0.017744463, 0.01047918, 0.9997245)
+bones/14/rotation = Quaternion(-0.040890895, -0.03214563, 0.067043506, 0.99639344)
+bones/15/rotation = Quaternion(-0.07907354, 0.0116556715, 0.025053127, 0.9964858)
+bones/16/rotation = Quaternion(-0.02987231, 0.0097807655, 0.004962078, 0.9994936)
+bones/21/rotation = Quaternion(-0.019045563, 0.009171968, -0.011120979, 0.99971473)
+bones/26/rotation = Quaternion(-0.07517977, 0.03008512, -0.007480252, 0.996688)
+bones/34/rotation = Quaternion(0.04172779, -0.122014605, 0.08518152, 0.9879855)
+bones/35/rotation = Quaternion(-0.08858772, -0.055602808, 0.12199236, 0.98700476)
+bones/38/rotation = Quaternion(-0.62687266, -0.3075339, -0.43937653, 0.56515646)
+bones/39/rotation = Quaternion(-0.20576301, -0.1937864, 0.3239576, 0.9028621)
+bones/40/rotation = Quaternion(0.010541517, -0.02121429, -0.03932215, 0.9989458)
+bones/42/rotation = Quaternion(-0.052857205, 0.033640686, -0.06648865, 0.9958182)
+bones/43/rotation = Quaternion(-0.08878325, -0.011361824, -0.024741499, 0.99567884)
+bones/44/rotation = Quaternion(-0.029872298, -0.009780764, -0.004962062, 0.9994936)
+bones/47/rotation = Quaternion(-0.10439322, -0.026901908, -0.06901164, 0.9917741)
+bones/49/rotation = Quaternion(-0.019045567, -0.009171974, 0.011120982, 0.99971473)
+bones/54/rotation = Quaternion(-0.07517979, -0.030085094, 0.0074802577, 0.996688)
+bones/56/rotation = Quaternion(0.017032543, 0.07191999, -0.2263589, 0.9712359)
+bones/57/rotation = Quaternion(-0.12658867, -0.17958419, 0.16197224, 0.96202385)
+bones/62/rotation = Quaternion(0.041727737, 0.122014694, -0.08518148, 0.98798555)
+bones/63/rotation = Quaternion(-0.08858775, 0.055602793, -0.12199231, 0.9870048)
+bones/65/rotation = Quaternion(-0.5356169, 0.021101318, 0.8356584, -0.119768016)
+bones/66/rotation = Quaternion(0.1868226, 0.68198025, -0.18682244, 0.6819807)
+bones/68/rotation = Quaternion(0.55498993, 0.12543508, 0.8048167, 0.1688854)
+bones/69/rotation = Quaternion(0.16754255, -0.686971, 0.16754244, 0.6869716)
+bones/77/rotation = Quaternion(-0.0026737682, -3.4093733e-05, 9.115906e-08, 0.9999964)
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88054, 0.123412)
@@ -383,7 +379,14 @@ debug_shape_thickness = 5
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
+[node name="Hurtbox" parent="." instance=ExtResource("11_irsa4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028564453, 1.7859802, 0.32495117)
+shape = SubResource("BoxShape3D_irsa4")
+
 [connection signal="body_entered" from="ZombieDetection" to="." method="_on_zombie_entered"]
 [connection signal="body_exited" from="ZombieDetection" to="." method="_on_zombie_detection_body_exited"]
+[connection signal="damage_taken" from="Hurtbox" to="." method="_on_hurtbox_damage_taken"]
 
 [editable path="model"]

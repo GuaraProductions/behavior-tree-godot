@@ -22,6 +22,9 @@ extends BTAction
 @export var duration: float = 0.1
 
 var direction : Vector3
+
+var target = null
+
 # Display a customized name (requires @tool).
 func _generate_name() -> String:
 	return "MoveForward  speed: %s  duration: %ss" % [
@@ -30,13 +33,20 @@ func _generate_name() -> String:
 
 func _enter() -> void:
 	
-	var target = blackboard.get_var("target")
+	target = blackboard.get_var("target")
+	
+	if target == null:
+		return
 	
 	direction = (target.global_position - agent.global_position).normalized()
 	agent.update_facing(0)
 	
 # Called each time this task is ticked (aka executed).
 func _tick(delta: float) -> Status:
+	
+	if target == null:
+		return FAILURE
+	
 	var facing = direction
 	var speed: float = blackboard.get_var(speed_var, 100.0)
 	var desired_velocity: Vector3 = facing * speed

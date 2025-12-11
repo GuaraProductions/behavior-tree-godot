@@ -75,6 +75,15 @@ func follow_target(delta: float, speed: float = 1) -> void:
 	var cur_agent_position: Vector3 = global_position
 	var next_path_position: Vector3 = navigation_agent_3d.get_next_path_position()
 
+	# Debug draw the navigation path
+	if OS.is_debug_build():
+		var current_path = navigation_agent_3d.get_current_navigation_path()
+		for i in range(current_path.size() - 1):
+			DebugDraw3D.draw_line(current_path[i], current_path[i + 1], Color.RED)
+		# Draw the target position
+		DebugDraw3D.draw_sphere(navigation_agent_3d.target_position, 0.3, Color.YELLOW)
+
+
 	var new_velocity: Vector3 = next_path_position - cur_agent_position
 
 	if new_velocity.length() > 0.01: 
@@ -85,7 +94,7 @@ func follow_target(delta: float, speed: float = 1) -> void:
 	move(new_velocity, delta)
 	
 func update_facing(delta: float) -> void:
-	var direction_to_target = global_position.direction_to(navigation_agent_3d.target_position)
+	var direction_to_target = global_position.direction_to(navigation_agent_3d.get_next_path_position())
 
 	ray_cast_3d.target_position = direction_to_target
 	var target_angle = atan2(direction_to_target.x, direction_to_target.z)
@@ -96,8 +105,9 @@ func update_facing(delta: float) -> void:
 func navigation_ended() -> bool:
 	return navigation_agent_3d.is_navigation_finished()
 
-func update_navigation_target(target: Vector3) -> void:
-	navigation_agent_3d.target_position = target
+func update_navigation_target(p_target: Vector3) -> void:
+	#print("update_navigation_target: ", p_target)
+	navigation_agent_3d.target_position = p_target
 
 func bite() -> void:
 	animation_player.play("Zombie|ZombieBite")
@@ -134,6 +144,7 @@ func _target_is_dead() -> void:
 	_on_zombie_range_body_exited(target)
 
 func _on_damage_area_damage_taken(damage: Variant) -> void:
+	print("damage taken!")
 	health_points -= damage
 	if health_points <= 0:
 		queue_free()

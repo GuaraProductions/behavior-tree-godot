@@ -52,6 +52,7 @@ func _set_life_points(p_life_points) -> void:
 	
 	if life_points <= 0 and not dead:
 		#print("died")
+		remove_from_group("Human")
 		has_died.emit()
 		dead = true
 		animation_tree.active = false

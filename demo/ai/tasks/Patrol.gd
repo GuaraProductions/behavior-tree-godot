@@ -19,11 +19,12 @@ func _tick(delta: float) -> Status:
 	if agent.navigation_ended():
 		update_path_target()
 		
-		var new_target : Vector3 = \
-			path_to_follow.curve.get_point_position(current_path_index) + path_to_follow.global_position
+		var local_point : Vector3 = path_to_follow.curve.get_point_position(current_path_index)
+		var new_target : Vector3 = path_to_follow.to_global(local_point)
 		
 		agent.update_navigation_target(new_target)
 	
+	#print("%s following path3d" % agent.name)
 	agent.follow_target(delta)
 	
 	return SUCCESS

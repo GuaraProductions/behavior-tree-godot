@@ -169,42 +169,48 @@ func _physics_process(_delta: float) -> void:
 		return
 
 func _handle_knockback() -> void:
-
-	velocity = knockback_velocity
 	
-	knockback_velocity = knockback_velocity * knockback_delay
+	velocity = knockback_velocity
 	
 	if not is_on_floor():
 		velocity += get_gravity()  # Gravity is added to the Y component of the velocity.
+	
+	move_and_slide()
+	
+	knockback_velocity = knockback_velocity * knockback_delay
 	
 	if knockback_velocity.length() < 0.5 or get_slide_collision_count() > 0 or (is_on_floor() and knockback_velocity.y <= 0):
 		is_knocked_back = false
 		knockback_velocity = Vector3.ZERO
 		velocity = Vector3.ZERO
 		bt_player.active = true
-		set_physics_process(false)
-		
-	move_and_slide()
 
 func apply_knockback(knocback_direction: Vector3, force: float, upward_force: float) -> void:
-	print("apply knockback")
+
 	if dead:
 		return
 
+	# Reset knockback state first to handle consecutive hits
+	is_knocked_back = false
+	knockback_velocity = Vector3.ZERO
+	
 	knocback_direction.y = 0
 	knocback_direction = knocback_direction.normalized()
 	
 	knockback_velocity = knocback_direction * force
 	knockback_velocity.y = upward_force
 	
-	animation_player.play("CharacterArmature|Death",0, 1.2)
+	animation_player.play("CharacterArmature|Death", 0, 1.2)
 	
 	life_points -= 1
-	
-	is_knocked_back = true
-	bt_player.active = false
-	set_physics_process(true)
-
+	if life_points <= 0:
+		dead = true
+		remove_from_group("Human")
+		set_process(false)
+		bt_player.active = false
+	else:
+		is_knocked_back = true
+		bt_player.active = false
 func update_distance_to_target() -> void:
 	var distance_to_target = global_position.distance_to(target.global_position)
 	bt_player.blackboard.set_var("distance_to_target", distance_to_target)

@@ -23,7 +23,6 @@ func _physics_process(delta: float) -> void:
 	var collider = get_collider()
 	
 	if collider != null and collider is DamageArea:
-		
 		collider.take_damage(damage)
 		queue_free()
 		
