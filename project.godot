@@ -10,20 +10,16 @@ config_version=5
 
 [application]
 
-config/name="LimboAI Demo"
-run/main_scene="res://demo/scenes/showcase.tscn"
-config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://demo/assets/icon.svg"
+config/name="Behavior Tree 3D Demo"
+run/main_scene="res://demo_3d/Scene/Scene.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.svg"
 
 [display]
 
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-
-[editor]
-
-movie_writer/movie_file="D:/code/limboai+v1.4.1.demo-project/teste.ogv"
 
 [input]
 
@@ -104,9 +100,9 @@ locale/translations_pot_files=PackedStringArray("res://dialogues/start_follow.di
 
 [limbo_ai]
 
-behavior_tree/behavior_tree_default_dir="res://demo/ai/trees"
-behavior_tree/user_task_dirs=PackedStringArray("res://demo/ai/tasks")
-behavior_tree/user_task_dir_1="res://demo/ai/tasks"
+behavior_tree/behavior_tree_default_dir="res://demo_3d/Enemy"
+behavior_tree/user_task_dirs=PackedStringArray("res://demo_3d/ai/tasks")
+behavior_tree/user_task_dir_1="res://demo_3d/ai/tasks"
 
 [physics]
 

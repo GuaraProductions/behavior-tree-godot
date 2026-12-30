@@ -1,10 +1,10 @@
 [gd_resource type="BehaviorTree" load_steps=49 format=3 uid="uid://4aixfjbmvm44"]
 
-[ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo/ai/tasks/in_range.gd" id="1_4pg55"]
-[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="1_fo6a7"]
-[ext_resource type="Script" uid="uid://dmnph36wl8ut8" path="res://demo/ai/tasks/Patrol.gd" id="1_lfqpk"]
-[ext_resource type="Script" uid="uid://bj3smfx7w8pnl" path="res://demo/ai/tasks/GrabPlayer.gd" id="3_awbmw"]
-[ext_resource type="Script" uid="uid://c4luc321utkog" path="res://demo/ai/tasks/Push.gd" id="4_7l3la"]
+[ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo_3d/ai/tasks/in_range.gd" id="1_4pg55"]
+[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo_3d/ai/tasks/PursuePathfinding.gd" id="1_fo6a7"]
+[ext_resource type="Script" uid="uid://dmnph36wl8ut8" path="res://demo_3d/ai/tasks/Patrol.gd" id="1_lfqpk"]
+[ext_resource type="Script" uid="uid://bj3smfx7w8pnl" path="res://demo_3d/ai/tasks/GrabPlayer.gd" id="3_awbmw"]
+[ext_resource type="Script" uid="uid://c4luc321utkog" path="res://demo_3d/ai/tasks/Push.gd" id="4_7l3la"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_mbiha"]
 var/current_state/name = &"current_state"

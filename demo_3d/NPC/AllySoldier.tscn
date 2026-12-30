@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://yv28uqaurc2w" path="res://assets/SWAT.glb" id="1_cbe05"]
 [ext_resource type="Script" uid="uid://bf7kiscw47w24" path="res://demo_3d/NPC/AllySoldier.gd" id="1_mbiha"]
 [ext_resource type="PackedScene" uid="uid://cewq5vqxiearu" path="res://demo_3d/NPC/ShootRaycast.tscn" id="2_2sdw4"]
-[ext_resource type="Script" uid="uid://bq41yrwwquilq" path="res://demo/ai/tasks/SwitchState.gd" id="3_6h1dy"]
-[ext_resource type="Script" uid="uid://d2l5a5qryby8s" path="res://demo/ai/tasks/FaceTarget3D.gd" id="3_nc70v"]
-[ext_resource type="Script" uid="uid://b82ahbbj6o6t4" path="res://demo/ai/tasks/ZombieIsInRange.gd" id="3_vyxjm"]
+[ext_resource type="Script" uid="uid://bq41yrwwquilq" path="res://demo_3d/ai/tasks/SwitchState.gd" id="3_6h1dy"]
+[ext_resource type="Script" uid="uid://d2l5a5qryby8s" path="res://demo_3d/ai/tasks/FaceTarget3D.gd" id="3_nc70v"]
+[ext_resource type="Script" uid="uid://b82ahbbj6o6t4" path="res://demo_3d/ai/tasks/ZombieIsInRange.gd" id="3_vyxjm"]
 [ext_resource type="PackedScene" uid="uid://bp240qscu7h10" path="res://assets/Ultimate Guns Pack-glb/Pistol-J3i9KDQ3kt.glb" id="7_8fi6q"]
-[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="8_2sdw4"]
-[ext_resource type="Script" uid="uid://b7cblhgqo26k6" path="res://demo/ai/tasks/UpdateFacing.gd" id="9_0m4f7"]
-[ext_resource type="Script" uid="uid://bygx15i1xnvaj" path="res://demo/ai/tasks/UpdateFacingToPath.gd" id="9_6k54o"]
+[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo_3d/ai/tasks/PursuePathfinding.gd" id="8_2sdw4"]
+[ext_resource type="Script" uid="uid://b7cblhgqo26k6" path="res://demo_3d/ai/tasks/UpdateFacing.gd" id="9_0m4f7"]
+[ext_resource type="Script" uid="uid://bygx15i1xnvaj" path="res://demo_3d/ai/tasks/UpdateFacingToPath.gd" id="9_6k54o"]
 [ext_resource type="PackedScene" uid="uid://il45ci4j16ce" path="res://demo_3d/Areas/Hurtbox/Hurtbox.tscn" id="11_irsa4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbe05"]
@@ -376,6 +376,16 @@ one_shot = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04600191, 3.341625, 0.8613758)
 target_position = Vector3(0, 0, 1)
 debug_shape_thickness = 5
+
+[node name="Flashlight" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 9.13815e-09, -8.69438e-08, 0, 0.994522, 0.104528, 8.74228e-08, 0.104528, -0.994522, 0.25, 2.75, 0.95)
+light_color = Color(0.86, 0.95, 1, 1)
+light_energy = 6.0
+shadow_enabled = true
+spot_range = 24.0
+spot_attenuation = 1.15
+spot_angle = 32.0
+spot_angle_attenuation = 0.85
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 

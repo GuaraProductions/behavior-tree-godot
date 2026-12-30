@@ -1,0 +1,210 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/TileTexture/concrete.jpg" id="1_conc"]
+[ext_resource type="PackedScene" path="res://demo_3d/Helipad/Flare.tscn" id="2_flare"]
+[ext_resource type="PackedScene" path="res://assets/Helipad/MetalFence.glb" id="3_fence"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pad"]
+albedo_color = Color(0.26, 0.28, 0.32, 1)
+albedo_texture = ExtResource("1_conc")
+roughness = 0.9
+uv1_scale = Vector3(6, 6, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pad"]
+material = SubResource("StandardMaterial3D_pad")
+top_radius = 7.4
+bottom_radius = 7.6
+height = 0.16
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint"]
+albedo_color = Color(0.95, 0.76, 0.12, 1)
+emission_enabled = true
+emission = Color(0.85, 0.65, 0.08, 1)
+emission_energy_multiplier = 0.35
+roughness = 0.75
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+material = SubResource("StandardMaterial3D_paint")
+inner_radius = 5.45
+outer_radius = 6.05
+rings = 32
+ring_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_h_bar"]
+material = SubResource("StandardMaterial3D_paint")
+size = Vector3(0.9, 0.04, 6.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h_cross"]
+material = SubResource("StandardMaterial3D_paint")
+size = Vector3(4.2, 0.04, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.18, 0.2, 0.22, 1)
+albedo_texture = ExtResource("1_conc")
+roughness = 0.95
+uv1_scale = Vector3(12, 22, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_base")
+size = Vector3(20.5, 0.08, 45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_ns"]
+size = Vector3(21.0, 4.0, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_e"]
+size = Vector3(0.5, 4.0, 45.0)
+
+[node name="Helipad" type="Node3D"]
+
+[node name="AsphaltGround" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_ground")
+
+[node name="PadDisc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_pad")
+
+[node name="LandingRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.18, 0, 0, 0, 1, 0, 0.165, 0)
+mesh = SubResource("TorusMesh_ring")
+
+[node name="H_Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.165, 0)
+mesh = SubResource("BoxMesh_h_bar")
+
+[node name="H_Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.165, 0)
+mesh = SubResource("BoxMesh_h_bar")
+
+[node name="H_Cross" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+mesh = SubResource("BoxMesh_h_cross")
+
+[node name="FlareNE" parent="." instance=ExtResource("2_flare")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 5.8, 0.08, -5.8)
+
+[node name="FlareNW" parent="." instance=ExtResource("2_flare")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -5.8, 0.08, -5.8)
+
+[node name="FlareSE" parent="." instance=ExtResource("2_flare")]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 5.8, 0.08, 5.8)
+
+[node name="FlareSW" parent="." instance=ExtResource("2_flare")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -5.8, 0.08, 5.8)
+
+[node name="Floodlight1" type="SpotLight3D" parent="."]
+transform = Transform3D(0, 0.422618, -0.906308, 0, 0.906308, 0.422618, 1, 0, 0, -8.5, 6.2, 4.0)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 9.0
+shadow_enabled = true
+spot_range = 36.0
+spot_attenuation = 0.8
+spot_angle = 65.0
+
+[node name="Floodlight2" type="SpotLight3D" parent="."]
+transform = Transform3D(0, 0.422618, -0.906308, 0, 0.906308, 0.422618, 1, 0, 0, -8.5, 6.2, -9.0)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 9.0
+shadow_enabled = true
+spot_range = 36.0
+spot_attenuation = 0.8
+spot_angle = 65.0
+
+[node name="OutdoorFillLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 9.5, 0.0)
+light_color = Color(0.68, 0.78, 1, 1)
+light_energy = 2.2
+omni_range = 36.0
+omni_attenuation = 1.1
+
+[node name="Fences" type="Node3D" parent="."]
+
+[node name="FenceN1" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -7.8, 0.05, -21.5)
+
+[node name="FenceN2" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -4.3, 0.05, -21.5)
+
+[node name="FenceN3" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -0.8, 0.05, -21.5)
+
+[node name="FenceN4" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 2.7, 0.05, -21.5)
+
+[node name="FenceN5" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 6.2, 0.05, -21.5)
+
+[node name="FenceN6" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 8.8, 0.05, -21.5)
+
+[node name="FenceS1" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -7.8, 0.05, 22.5)
+
+[node name="FenceS2" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -4.3, 0.05, 22.5)
+
+[node name="FenceS3" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -0.8, 0.05, 22.5)
+
+[node name="FenceS4" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 2.7, 0.05, 22.5)
+
+[node name="FenceS5" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 6.2, 0.05, 22.5)
+
+[node name="FenceS6" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 8.8, 0.05, 22.5)
+
+[node name="FenceE1" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, -19.8)
+
+[node name="FenceE2" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, -16.3)
+
+[node name="FenceE3" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, -12.8)
+
+[node name="FenceE4" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, -9.3)
+
+[node name="FenceE5" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, -5.8)
+
+[node name="FenceE6" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, -2.3)
+
+[node name="FenceE7" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 1.2)
+
+[node name="FenceE8" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 4.7)
+
+[node name="FenceE9" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 8.2)
+
+[node name="FenceE10" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 11.7)
+
+[node name="FenceE11" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 15.2)
+
+[node name="FenceE12" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 18.7)
+
+[node name="FenceE13" parent="Fences" instance=ExtResource("3_fence")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.15, 0, -1, 0, -4.37114e-08, 10.2, 0.05, 21.0)
+
+[node name="FenceColliders" type="StaticBody3D" parent="."]
+
+[node name="NorthWall" type="CollisionShape3D" parent="FenceColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.0, -21.5)
+shape = SubResource("BoxShape3D_fence_ns")
+
+[node name="SouthWall" type="CollisionShape3D" parent="FenceColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.0, 22.5)
+shape = SubResource("BoxShape3D_fence_ns")
+
+[node name="EastWall" type="CollisionShape3D" parent="FenceColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 2.0, 0.5)
+shape = SubResource("BoxShape3D_fence_e")

@@ -1,10 +1,10 @@
 [gd_resource type="BehaviorTree" load_steps=47 format=3 uid="uid://8waxqyjf6rkr"]
 
-[ext_resource type="Script" uid="uid://76lcgj7shhkq" path="res://demo/ai/tasks/TargetIsDead.gd" id="1_3hnc4"]
-[ext_resource type="Script" uid="uid://b53u4h0700oo4" path="res://demo/ai/tasks/GetRandomNodeInGroup.gd" id="2_3hnc4"]
-[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo/ai/tasks/PursuePathfinding.gd" id="2_a41lr"]
-[ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo/ai/tasks/in_range.gd" id="2_ipeeo"]
-[ext_resource type="Script" uid="uid://qjiowgtyjq6r" path="res://demo/ai/tasks/MoveForward3D.gd" id="2_uwk7a"]
+[ext_resource type="Script" uid="uid://76lcgj7shhkq" path="res://demo_3d/ai/tasks/TargetIsDead.gd" id="1_3hnc4"]
+[ext_resource type="Script" uid="uid://b53u4h0700oo4" path="res://demo_3d/ai/tasks/GetRandomNodeInGroup.gd" id="2_3hnc4"]
+[ext_resource type="Script" uid="uid://ci42yvg3exevk" path="res://demo_3d/ai/tasks/PursuePathfinding.gd" id="2_a41lr"]
+[ext_resource type="Script" uid="uid://b7v2utjmtge0x" path="res://demo_3d/ai/tasks/in_range.gd" id="2_ipeeo"]
+[ext_resource type="Script" uid="uid://qjiowgtyjq6r" path="res://demo_3d/ai/tasks/MoveForward3D.gd" id="2_uwk7a"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_q67ci"]
 var/WALK_SPEED/name = &"WALK_SPEED"
